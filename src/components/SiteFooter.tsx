@@ -69,8 +69,10 @@ export function SiteFooter() {
               </a>
             </li>
             <li className="flex items-center gap-2">
-              <Phone className="h-4 w-4 text-teal" />
-              <span>{profile.phone}</span>
+              <Phone className="h-4 w-4 text-teal" aria-hidden />
+              <a href={`tel:${profile.phone.replace(/\s/g, "")}`} className="hover:text-foreground">
+                {profile.phone}
+              </a>
             </li>
             <li className="flex items-center gap-2">
               <MapPin className="h-4 w-4 text-teal" />
@@ -108,7 +110,7 @@ export function SiteFooter() {
           <span>
             © {new Date().getFullYear()} {profile.firstName} {profile.lastName}
           </span>
-          <span>Portfolio — {profile.title}</span>
+          <span>{profile.title}</span>
         </div>
       </div>
     </footer>

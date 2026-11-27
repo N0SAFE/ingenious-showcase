@@ -33,18 +33,20 @@ const marqueeTags = [
   "Systèmes distribués",
 ];
 
-const lookingFor = ["Full-stack", "Frontend", "Product engineering", "DX-oriented work"];
+const lookingFor = ["Full-stack", "Frontend", "Ingénierie produit", "Travail orienté DX"];
 
 const thingsILike = [
   "migrations",
   "monorepos",
   "APIs",
-  "developer tooling",
-  "refactoring legacy code",
+  "outillage développeur",
+  "refactoring de code legacy",
 ];
 
 function Home() {
-  const featured = projects.slice(0, 4);
+  const featured = projects;
+  const featuredSkills = [...skills].sort((a, b) => b.level - a.level).slice(0, 6);
+  const skillName = (id: string) => skills.find((s) => s.id === id)?.name ?? id;
   const currentExp = [...experiences]
     .filter((e) => e.kind === "entreprise")
     .sort((a, b) => b.startYear - a.startYear)[0];
@@ -59,7 +61,7 @@ function Home() {
   const stats = [
     { label: "Réalisations détaillées", value: pad(projects.length) },
     { label: "Compétences cartographiées", value: pad(skills.length) },
-    { label: "Années d'expérience", value: `${pad(yearsOfExperience)}+` },
+    { label: "Années dans l'informatique", value: `${yearsOfExperience}+` },
   ];
 
   return (
@@ -77,7 +79,7 @@ function Home() {
                 className="font-display text-teal-soft tracking-[0.3em] text-[10px] uppercase font-bold reveal"
                 style={{ animationDelay: "0.1s" }}
               >
-                DX • Libraries • SaaS
+                DX • Librairies • SaaS
               </span>
             </div>
 
@@ -110,7 +112,7 @@ function Home() {
                 </Link>
               </Button>
               <Button asChild variant="editorial-link" size="sm" className="h-auto px-0 text-sm">
-                <Link to="/about">Qui je suis →</Link>
+                <Link to="/about">Lire la présentation</Link>
               </Button>
             </div>
           </div>
@@ -151,7 +153,7 @@ function Home() {
                     className="border-teal/30 bg-teal/10 text-teal-soft/90 rounded-full gap-2 px-3 py-1 text-[10px] uppercase tracking-[0.3em] font-display"
                   >
                     <span className="h-1.5 w-1.5 rounded-full bg-teal blink" />
-                    Disponible — 2027
+                    Ouvert aux opportunités
                   </Badge>
                 </Reveal>
                 {stats.map((s, i) => (
@@ -216,13 +218,21 @@ function Home() {
             {currentExp ? (
               <>
                 Actuellement{" "}
-                <span className="text-teal-soft font-medium">{currentExp.position}</span> chez{" "}
-                <span className="text-teal-soft font-medium">{currentExp.company}</span>.{" "}
+                <span className="text-teal-soft font-medium">
+                  {currentExp.position?.toLowerCase()}
+                </span>{" "}
+                chez <span className="text-teal-soft font-medium">{currentExp.company}</span>.{" "}
                 {currentExp.missions ?? ""}
               </>
             ) : (
               "Je conçois des produits robustes, lisibles et durables, avec une vraie attention portée au DX."
             )}
+          </p>
+          <p className="mt-4 text-muted-foreground leading-relaxed">
+            Au-delà du poste, une présentation détaillée expose ce qui tient mes choix ensemble :
+            mes valeurs, mon projet professionnel et personnel, mes qualités humaines et mes centres
+            d'intérêt. Elle montre aussi comment ces fils se traduisent dans ma façon de travailler
+            au quotidien.
           </p>
           <Button
             asChild
@@ -230,7 +240,7 @@ function Home() {
             className="mt-6 px-0 font-display uppercase tracking-[0.2em] text-foreground hover:text-teal-soft hover:no-underline"
           >
             <Link to="/about">
-              Lire l'article complet
+              Lire la présentation
               <ArrowUpRight />
             </Link>
           </Button>
@@ -243,7 +253,7 @@ function Home() {
             Ce que je cherche
           </p>
           <h2 className="font-display text-3xl md:text-4xl font-semibold leading-tight max-w-xl">
-            Des équipes qui aiment construire proprement et faire avancer le produit sans théâtre.
+            Des équipes qui aiment construire proprement et faire avancer le produit sans posture.
           </h2>
           <div className="mt-6 flex flex-wrap gap-2">
             {lookingFor.map((item) => (
@@ -256,7 +266,7 @@ function Home() {
 
         <Reveal className="col-span-12 lg:col-span-6" delay={100}>
           <p className="text-[10px] font-display uppercase tracking-[0.3em] text-teal-soft mb-4">
-            Ce que j'aime vraiment
+            Ce que j'aime
           </p>
           <div className="flex flex-wrap gap-2">
             {thingsILike.map((item) => (
@@ -283,7 +293,7 @@ function Home() {
             <Button
               asChild
               variant="ghost"
-              className="hidden md:inline-flex font-display uppercase tracking-[0.2em] text-xs text-muted-foreground hover:text-foreground hover:bg-transparent"
+              className="inline-flex font-display uppercase tracking-[0.2em] text-xs text-muted-foreground hover:text-foreground hover:bg-transparent"
             >
               <Link to="/projects">
                 Tout voir <ArrowRight />
@@ -310,7 +320,7 @@ function Home() {
                       <h3 className="font-display text-2xl md:text-4xl font-semibold tracking-tight transition-colors group-hover:text-teal-soft">
                         {p.name}
                       </h3>
-                      <p className="mt-2 text-sm text-muted-foreground line-clamp-1">
+                      <p className="mt-2 text-sm text-muted-foreground line-clamp-2">
                         {p.shortDescription}
                       </p>
                     </div>
@@ -332,7 +342,7 @@ function Home() {
                           variant="outline"
                           className="border-border/60 bg-transparent text-muted-foreground text-[10px] uppercase tracking-wider rounded-full px-2.5 py-1 font-normal"
                         >
-                          {sid.replace(/-/g, " ")}
+                          {skillName(sid)}
                         </Badge>
                       ))}
                     </div>
@@ -360,7 +370,7 @@ function Home() {
             <Button
               asChild
               variant="ghost"
-              className="hidden md:inline-flex font-display uppercase tracking-[0.2em] text-xs text-muted-foreground hover:text-foreground hover:bg-transparent"
+              className="inline-flex font-display uppercase tracking-[0.2em] text-xs text-muted-foreground hover:text-foreground hover:bg-transparent"
             >
               <Link to="/skills">
                 Tout voir <ArrowRight />
@@ -370,7 +380,7 @@ function Home() {
         </div>
 
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {skills.slice(0, 6).map((s, i) => (
+          {featuredSkills.map((s, i) => (
             <Reveal key={s.id} delay={i * 80}>
               <Link
                 to="/skills/$skillId"
@@ -408,17 +418,25 @@ function Home() {
                 une discussion à ouvrir ?
               </span>
             </h2>
-            <Button
-              asChild
-              variant="link"
-              className="mt-10 px-0 h-auto font-display font-bold uppercase text-sm tracking-[0.2em] text-foreground hover:text-teal-soft hover:no-underline group"
-            >
-              <Link to="/contact">
-                <span className="h-px w-12 bg-teal group-hover:w-20 transition-all duration-300" />
-                {profile.email}
-                <ArrowUpRight />
+            <div className="mt-10 flex flex-wrap items-center gap-6">
+              <Button
+                asChild
+                variant="link"
+                className="px-0 h-auto font-display font-bold uppercase text-sm tracking-[0.2em] text-foreground hover:text-teal-soft hover:no-underline group"
+              >
+                <a href={`mailto:${profile.email}`}>
+                  <span className="h-px w-12 bg-teal group-hover:w-20 transition-all duration-300" />
+                  {profile.email}
+                  <ArrowUpRight />
+                </a>
+              </Button>
+              <Link
+                to="/contact"
+                className="font-display uppercase text-[10px] tracking-[0.25em] text-muted-foreground underline-offset-4 hover:text-teal-soft hover:underline"
+              >
+                Page contact
               </Link>
-            </Button>
+            </div>
           </Card>
         </Reveal>
       </section>

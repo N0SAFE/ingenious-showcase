@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { skills, projects } from "@/data/portfolio";
 
-const BASE_URL = "";
+const BASE_URL = "https://portfolio.sebille.net".replace(/\/$/, "");
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {

@@ -1,6 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { projects, skills, type Project } from "@/data/portfolio";
+import { experiences, projects, skills, type Project, type Skill } from "@/data/portfolio";
+
+const SITE_URL = "https://portfolio.sebille.net";
 
 export const Route = createFileRoute("/projects/$projectId")({
   loader: ({ params }) => {
@@ -8,17 +10,22 @@ export const Route = createFileRoute("/projects/$projectId")({
     if (!project) throw notFound();
     return { project };
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      { title: `${loaderData?.project.name ?? "Réalisation"} — Mathis Sebille` },
-      { name: "description", content: loaderData?.project.shortDescription ?? "" },
-      {
-        property: "og:title",
-        content: `${loaderData?.project.name ?? "Réalisation"} — Mathis Sebille`,
-      },
-      { property: "og:description", content: loaderData?.project.shortDescription ?? "" },
-    ],
-  }),
+  head: ({ loaderData }) => {
+    const project = loaderData?.project;
+    const ogImage = project?.cover ? new URL(project.cover, SITE_URL).toString() : undefined;
+    return {
+      meta: [
+        { title: `${project?.name ?? "Réalisation"} — Mathis Sebille` },
+        { name: "description", content: project?.shortDescription ?? "" },
+        {
+          property: "og:title",
+          content: `${project?.name ?? "Réalisation"} — Mathis Sebille`,
+        },
+        { property: "og:description", content: project?.shortDescription ?? "" },
+        ...(ogImage ? [{ property: "og:image", content: ogImage }] : []),
+      ],
+    };
+  },
   component: ProjectDetail,
   notFoundComponent: () => (
     <div className="mx-auto max-w-3xl px-6 py-20 text-center">
@@ -31,9 +38,12 @@ export const Route = createFileRoute("/projects/$projectId")({
 });
 
 function ProjectDetail() {
-  const { project } = Route.useLoaderData() as { project: Project };
-  const related = skills.filter((s) => project.relatedSkillIds.includes(s.id));
-  const otherProjects = projects.filter((p) => p.id !== project.id);
+  const { project } = Route.useLoaderData();
+  const relatedSkills = project.relatedSkillIds
+    .map((id) => skills.find((s) => s.id === id))
+    .filter((s): s is Skill => Boolean(s));
+  const mainSkills = relatedSkills.slice(0, 3);
+  const otherSkills = relatedSkills.slice(3);
 
   return (
     <article className="mx-auto max-w-3xl px-6 py-20">
@@ -46,76 +56,127 @@ function ProjectDetail() {
 
       <p className="text-xs uppercase tracking-[0.2em] text-teal-soft mb-3">Réalisation</p>
       <h1 className="font-display text-4xl md:text-5xl font-semibold leading-tight">
-        {project.name}
+        {renderBold(project.name)}
       </h1>
-      <p className="mt-5 text-lg text-muted-foreground">{project.shortDescription}</p>
+      <div className="mt-5 text-lg text-muted-foreground space-y-3">
+        <RichText text={project.shortDescription} />
+      </div>
+
+      <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-border/50 bg-card/40 px-4 py-3 text-sm">
+        <span className="text-teal-soft">{projectTypeLabel(project)}</span>
+        <span aria-hidden="true" className="text-border">
+          •
+        </span>
+        <span className="text-muted-foreground">
+          {project.relatedSkillIds.length} compétence
+          {project.relatedSkillIds.length > 1 ? "s" : ""} liée
+          {project.relatedSkillIds.length > 1 ? "s" : ""}
+        </span>
+        <Link
+          to="/projects"
+          className="ml-auto inline-flex items-center gap-1 text-teal-soft hover:underline"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" /> Retour aux réalisations
+        </Link>
+      </div>
 
       {project.cover && (
         <div className="mt-8 overflow-hidden rounded-2xl border border-border/50 bg-card/40 shadow-card">
           <img
             src={project.cover}
             alt={project.name}
+            width={1200}
+            height={700}
+            loading="lazy"
             decoding="async"
             className="h-auto w-full object-cover"
           />
         </div>
       )}
 
-      {/* Sous-menu vers autres réalisations */}
-      <nav className="mt-8 -mx-1 overflow-x-auto scrollbar-none" aria-label="Autres réalisations">
-        <div className="flex gap-2 px-1">
-          {otherProjects.map((p) => (
-            <Link
-              key={p.id}
-              to="/projects/$projectId"
-              params={{ projectId: p.id }}
-              className="shrink-0 text-xs rounded-full border border-border/50 bg-card/40 px-3 py-1.5 hover:bg-card/70 transition text-muted-foreground hover:text-foreground"
-            >
-              {p.name}
-            </Link>
-          ))}
+      {/* Sous-menu vers toutes les réalisations */}
+      <nav className="mt-8" aria-label="Réalisations">
+        <div className="flex flex-wrap gap-2">
+          {projects.map((p) => {
+            const active = p.id === project.id;
+            return (
+              <Link
+                key={p.id}
+                to="/projects/$projectId"
+                params={{ projectId: p.id }}
+                aria-current={active ? "page" : undefined}
+                className={
+                  active
+                    ? "text-xs rounded-full border border-teal-soft/60 bg-teal-soft/10 px-3 py-1.5 text-teal-soft"
+                    : "text-xs rounded-full border border-border/50 bg-card/40 px-3 py-1.5 hover:bg-card/70 transition text-muted-foreground hover:text-foreground"
+                }
+              >
+                {p.name}
+              </Link>
+            );
+          })}
         </div>
       </nav>
 
       {project.presentation && (
         <Section title="Présentation">
-          <p>{project.presentation}</p>
+          <RichText text={project.presentation} />
         </Section>
       )}
 
       {project.objectives && (
-        <Section title="Objectifs & contexte">
-          <p>{project.objectives}</p>
+        <Section title="Objectifs, contexte et enjeux">
+          <RichText text={project.objectives} />
+        </Section>
+      )}
+
+      {project.risks && (
+        <Section title="Risques">
+          <RichText text={project.risks} />
         </Section>
       )}
 
       {project.steps.length > 0 && (
-        <Section title="Étapes clés">
-          <ul>
+        <Section title="Étapes clés — ce que j'ai fait">
+          <ul className="space-y-2 list-disc pl-6">
             {project.steps.map((s, i) => (
-              <li key={i}>{s}</li>
+              <li key={i}>{renderBold(s)}</li>
             ))}
           </ul>
         </Section>
       )}
 
+      {project.actors && (
+        <Section title="Acteurs et interactions">
+          <RichText text={project.actors} />
+        </Section>
+      )}
+
       {project.results && (
-        <Section title="Résultats & impact">
-          <p>{project.results}</p>
+        <Section title="Résultats">
+          <RichText text={project.results} />
         </Section>
       )}
 
-      {(project.aftermath || project.critique) && (
-        <Section title="Analyse & perspectives">
-          {project.aftermath && <p>{project.aftermath}</p>}
-          {project.critique && <p>{project.critique}</p>}
+      {project.aftermath && (
+        <Section title="Lendemains">
+          <RichText text={project.aftermath} />
         </Section>
       )}
 
-      {related.length > 0 && (
+      {project.critique && (
+        <Section title="Regard critique">
+          <RichText text={project.critique} />
+        </Section>
+      )}
+
+      {relatedSkills.length > 0 && (
         <Section title="Compétences rattachées">
-          <div className="grid gap-3 md:grid-cols-2 not-prose">
-            {related.map((s) => (
+          <p className="text-xs uppercase tracking-wider text-muted-foreground">
+            Compétences principales
+          </p>
+          <div className="grid gap-3 md:grid-cols-2">
+            {mainSkills.map((s) => (
               <Link
                 key={s.id}
                 to="/skills/$skillId"
@@ -134,9 +195,62 @@ function ProjectDetail() {
               </Link>
             ))}
           </div>
+          {otherSkills.length > 0 && (
+            <div className="mt-5">
+              <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">
+                Autres compétences liées
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {otherSkills.map((s) => (
+                  <Link
+                    key={s.id}
+                    to="/skills/$skillId"
+                    params={{ skillId: s.id }}
+                    className="text-xs rounded-full border border-border/50 bg-card/40 px-3 py-1.5 hover:bg-card/70 transition text-muted-foreground hover:text-foreground"
+                  >
+                    {s.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </Section>
       )}
     </article>
+  );
+}
+
+function projectTypeLabel(project: Project) {
+  const meta = project as Project & { type?: string; context?: string };
+  const value = meta.type ?? meta.context;
+  if (value) {
+    return /entreprise|professionnel/i.test(value) ? "Projet en entreprise" : "Projet personnel";
+  }
+  const inCompany = experiences.some(
+    (e) => e.kind === "entreprise" && e.relatedProjectIds?.includes(project.id),
+  );
+  return inCompany ? "Projet en entreprise" : "Projet personnel";
+}
+
+function RichText({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/\n{2,}/).map((paragraph, i) => (
+        <p key={i}>{renderBold(paragraph)}</p>
+      ))}
+    </>
+  );
+}
+
+function renderBold(text: string) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith("**") && part.endsWith("**") ? (
+      <strong key={i} className="text-foreground">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    ),
   );
 }
 
@@ -144,9 +258,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   return (
     <section className="mt-12">
       <h2 className="font-display text-2xl font-semibold mb-4">{title}</h2>
-      <div className="prose prose-invert max-w-none text-muted-foreground leading-relaxed [&>p]:mt-3 [&>ul]:mt-3 [&>ul]:space-y-2 [&>ul]:list-disc [&>ul]:pl-6">
-        {children}
-      </div>
+      <div className="space-y-3 text-muted-foreground leading-relaxed">{children}</div>
     </section>
   );
 }

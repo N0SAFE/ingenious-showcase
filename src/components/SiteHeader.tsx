@@ -25,11 +25,21 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   return (
     <header
       className={cn(
         "sticky top-0 z-50 transition-all duration-300",
-        scrolled
+        // Opaque bar as soon as the mobile menu is open, even at the very top.
+        open || scrolled
           ? // Near-opaque bar: readable over any content even when backdrop-filter
             // is unsupported or disabled; the blur is just extra polish.
             "border-b border-border/40 bg-background/95 backdrop-blur-md shadow-card"
@@ -44,11 +54,11 @@ export function SiteHeader() {
               {profile.initials}
             </AvatarFallback>
           </Avatar>
-          <span className="hidden sm:flex flex-col leading-none">
-            <span className="font-display font-bold text-sm tracking-tight">
+          <span className="flex flex-col leading-none min-w-0">
+            <span className="font-display font-bold text-xs sm:text-sm tracking-tight truncate">
               {profile.firstName} {profile.lastName}
             </span>
-            <span className="text-[10px] uppercase tracking-[0.25em] text-teal-soft/70 mt-1">
+            <span className="text-[10px] uppercase tracking-[0.25em] text-teal-soft/70 mt-1 truncate">
               {profile.title}
             </span>
           </span>
@@ -79,7 +89,13 @@ export function SiteHeader() {
           })}
           <Link
             to="/contact"
-            className="text-[10px] font-display font-bold uppercase tracking-[0.25em] px-4 py-2 rounded-full border border-teal/30 bg-teal/10 text-teal-soft hover:bg-teal/20 transition"
+            aria-current={pathname.startsWith("/contact") ? "page" : undefined}
+            className={cn(
+              "text-[10px] font-display font-bold uppercase tracking-[0.25em] px-4 py-2 rounded-full border transition",
+              pathname.startsWith("/contact")
+                ? "border-teal/60 bg-teal/25 text-foreground"
+                : "border-teal/30 bg-teal/10 text-teal-soft hover:bg-teal/20",
+            )}
           >
             Contact
           </Link>

@@ -11,7 +11,10 @@ export const Route = createFileRoute("/contact")({
         content: `Contacter ${profile.firstName} ${profile.lastName} — ${profile.email}`,
       },
       { property: "og:title", content: "Contact — Mathis Sebille" },
-      { property: "og:description", content: "Échangeons autour de vos enjeux d'ingénierie logicielle." },
+      {
+        property: "og:description",
+        content: "Échangeons autour de vos enjeux d'ingénierie logicielle.",
+      },
     ],
   }),
   component: ContactPage,
@@ -25,19 +28,41 @@ function ContactPage() {
         Discutons de votre projet.
       </h1>
       <p className="mt-6 text-lg text-muted-foreground max-w-2xl">
-        Disponible pour des missions de développement web, d'architecture, d'audit ou de mentorat
-        technique. Le plus simple reste un email — je réponds sous 48h.
+        Ouvert aux opportunités : missions de développement web, architecture, audit ou mentorat
+        technique. Le plus simple reste un email — je réponds sous 48 h.
       </p>
 
       <div className="mt-12 grid gap-4 md:grid-cols-2">
-        <ContactCard icon={Mail} label="Email" value={profile.email} href={`mailto:${profile.email}`} />
-        <ContactCard icon={Phone} label="Téléphone" value={profile.phone} href={`tel:${profile.phone.replace(/\s/g, "")}`} />
+        <ContactCard
+          icon={Mail}
+          label="Email"
+          value={profile.email}
+          href={`mailto:${profile.email}`}
+        />
+        <ContactCard
+          icon={Phone}
+          label="Téléphone"
+          value={profile.phone}
+          href={`tel:${profile.phone.replace(/\s/g, "")}`}
+        />
         <ContactCard icon={MapPin} label="Localisation" value={profile.location} />
         {profile.linkedin && (
-          <ContactCard icon={Linkedin} label="LinkedIn" value="Profil LinkedIn" href={profile.linkedin} external />
+          <ContactCard
+            icon={Linkedin}
+            label="LinkedIn"
+            value="Profil LinkedIn"
+            href={profile.linkedin}
+            external
+          />
         )}
         {profile.github && (
-          <ContactCard icon={Github} label="GitHub" value="Profil GitHub" href={profile.github} external />
+          <ContactCard
+            icon={Github}
+            label="GitHub"
+            value="Profil GitHub"
+            href={profile.github}
+            external
+          />
         )}
       </div>
     </div>

@@ -7,6 +7,7 @@ export interface Skill {
   level: number;
   shortDescription: string;
   definition: string;
+  improvement: string;
   anecdotes: {
     title: string;
     body: string;
@@ -14,9 +15,14 @@ export interface Skill {
     valueAdded: string;
     projectId?: string;
   }[];
-  selfCritique: { mastery: string; priority: string; acquisitionSpeed?: string; advice: string };
-  useFor?: string;
-  avoidFor?: string;
+  selfCritique: {
+    mastery: string;
+    margin: string;
+    contextualization: string;
+    priority: string;
+    acquisitionSpeed?: string;
+    advice: string;
+  };
   evolution: { targetLevel: string; trainings: string[] };
   relatedProjectIds: string[];
 }
@@ -27,6 +33,8 @@ export interface Project {
   shortDescription: string;
   presentation: string;
   objectives: string;
+  risks: string;
+  actors: string;
   steps: string[];
   results: string;
   aftermath: string;
@@ -42,18 +50,26 @@ export interface Experience {
   kind: ExperienceKind;
   period: string;
   startYear: number;
+  endYear?: number;
   location?: string;
   position?: string;
   company?: string;
+  companyUrl?: string;
   companyLogo?: string;
   responsibility?: string;
   status?: string;
   missions?: string;
+  missionPoints?: string[];
   vision?: string;
+  difficulties?: string;
+  learnings?: string;
+  wouldDoDifferently?: string;
   diploma?: string;
+  level?: string;
   school?: string;
   schoolUrl?: string;
   schoolLogo?: string;
+  schoolPresentation?: string;
   pedagogy?: string;
   title?: string;
   date?: string;
@@ -86,10 +102,11 @@ export const profile: Profile = {
   location: "Therdonne, France",
   linkedin: "https://www.linkedin.com/in/mathis-sebille-68b791396/",
   github: "https://github.com/N0SAFE",
+  photoUrl: "/portrait-mathis.svg",
   initials: "MS",
 };
 
-const baseSkills: Skill[] = [
+export const skills: Skill[] = [
   {
     id: "typescript-javascript",
     name: "TypeScript / JavaScript",
@@ -97,36 +114,109 @@ const baseSkills: Skill[] = [
     level: 90,
     shortDescription: "Le socle de presque tous mes projets web.",
     definition:
-      "Je m'appuie sur TypeScript et JavaScript pour garder des applications lisibles, typées et faciles à faire évoluer.",
+      "TypeScript et JavaScript sont les langages que j'utilise tous les jours en entreprise, sur des interfaces métier, des API et des scripts d'outillage, comme sur mes projets personnels. En contexte professionnel, cette compétence sert surtout à sécuriser les frontières entre les couches : contrats d'API, types partagés, refactorings et migrations progressives. Le sujet reste très actuel : avec la généralisation des assistants de code et de la génération automatique, le typage redevient un point de contrôle essentiel — il ne remplace pas la relecture, mais il rend les erreurs visibles plus tôt.",
+    improvement:
+      "Progresser sur les types avancés (génériques, types conditionnels) et sur la conception de contrats partagés entre plusieurs applications.",
     anecdotes: [
       {
-        title: "Langage commun sur mes projets",
-        body: "J'utilise TypeScript partout où c'est possible pour garder un langage commun entre mes applications et mes scripts.",
-        result: "Les refactorings sont plus sûrs et les échanges entre packages plus prévisibles.",
-        valueAdded: "Je limite les écarts entre les couches techniques.",
+        title: "Un langage commun du front jusqu'aux scripts",
+        body: "Sur mon socle de démarrage, j'ai défini les contrats dans un package partagé consommé par le front, l'API et les scripts d'outillage. Le même vocabulaire de types circule donc d'un bout à l'autre du monorepo.",
+        result:
+          "Les refactorings sont plus sûrs et les échanges entre packages sont prévisibles ; une évolution de contrat casse la compilation au lieu de casser la production.",
+        valueAdded:
+          "J'ai supprimé les traductions manuelles entre couches, qui étaient la principale source d'incohérences.",
         projectId: "template-monorepo",
       },
       {
-        title: "Modernisation chez Affluences",
-        body: "J'ai utilisé TypeScript pour moderniser des zones touchées par les features sans casser l'existant.",
-        result: "Le code est resté plus cohérent pendant les migrations successives.",
-        valueAdded: "J'ai pu avancer vite sans perdre la lisibilité du projet.",
-        projectId: "admin-continuous-refactor",
+        title: "Moderniser sans casser l'existant",
+        body: "Lors de la migration d'un monolithe AngularJS vers Angular 18, j'ai typé progressivement les zones touchées par les nouvelles fonctionnalités, sans attendre une réécriture complète.",
+        result:
+          "Le code est resté cohérent pendant toute la transition et les migrations successives ont pu se poursuivre sans gel du produit.",
+        valueAdded:
+          "J'ai montré qu'on peut améliorer la sûreté d'une base legacy par petits pas, sans bloquer la livraison.",
+        projectId: "angularjs-angular18-migration",
       },
     ],
     selfCritique: {
-      mastery: "Très bonne maîtrise sur les usages applicatifs.",
-      priority: "Compétence centrale.",
-      acquisitionSpeed: "J'ai progressé vite en la pratiquant tous les jours.",
-      advice: "Être strict sans écrire du code compliqué pour le plaisir.",
+      mastery:
+        "Très bonne maîtrise des usages applicatifs : modélisation de contrats, refactorings et outillage quotidien.",
+      margin:
+        "Ma marge de progression porte sur les types avancés et sur la simplification des signatures complexes. Ma compétence reste dépendante de la qualité du typage des dépendances externes : face à une librairie mal typée, je dois parfois isoler l'appel derrière une frontière explicite.",
+      contextualization:
+        "La compétence s'exprime différemment selon le contexte : stricte et outillée sur un projet neuf, plus pragmatique et localisée sur une base legacy où l'on ne peut pas tout casser.",
+      priority:
+        "Compétence centrale de mon profil d'ingénieur : elle conditionne la fiabilité de presque toutes les autres.",
+      acquisitionSpeed:
+        "Progression rapide grâce à une pratique quotidienne et à des projets personnels qui prolongent le travail en entreprise.",
+      advice:
+        "Un type doit clarifier un contrat ou empêcher une erreur réelle, pas démontrer une prouesse. Je commence désormais par les frontières — API, données, composants partagés — avant de typer l'intérieur, et j'accepte de laisser une zone legacy moins précise si elle doit disparaître.",
     },
-    useFor:
-      "Structurer des applications web, des contrats partagés et des scripts de transformation.",
-    avoidFor:
-      "Écrire du code 'smart' juste pour impressionner ou contourner un modèle plus simple.",
     evolution: {
-      targetLevel: "Mieux tirer parti des types avancés.",
-      trainings: ["Approfondir les patterns TypeScript dans les monorepos"],
+      targetLevel:
+        "Concevoir des contrats de bout en bout, y compris sur des architectures multi-services, et savoir arbitrer quand un typage avancé devient inutilement complexe.",
+      trainings: [
+        "Terminé — Approfondissement des patterns TypeScript dans les monorepos",
+        "En cours — Lecture et expérimentation autour des contrats typés partagés (oRPC, Zod)",
+      ],
+    },
+    relatedProjectIds: [
+      "template-monorepo",
+      "angularjs-angular18-migration",
+      "admin-analysis-page",
+      "admin-continuous-refactor",
+      "self-hosted-deployment-platform",
+    ],
+  },
+  {
+    id: "api-integration-development",
+    name: "Intégration d'API",
+    category: "technique",
+    level: 88,
+    shortDescription: "Faire dialoguer proprement plusieurs systèmes.",
+    definition:
+      "L'intégration d'API consiste à faire communiquer un front, un backend et des services externes sans transformer le produit en usine à gaz. En entreprise, je l'ai pratiquée sur des interfaces métier qui agrègent des données d'affluence et sur des intégrations de canaux externes. Le sujet est au cœur de l'actualité technique : les produits s'appuient de plus en plus sur des écosystèmes d'API et de services tiers, et la qualité d'une intégration se juge autant à ses contrats qu'à sa gestion des erreurs, des quotas et des cas limites.",
+    improvement:
+      "Renforcer la résilience des intégrations : timeouts, reprises, observabilité et documentation des erreurs.",
+    anecdotes: [
+      {
+        title: "Alimenter un tableau de bord métier",
+        body: "Sur la refonte d'une page d'analyse, les comparaisons de périodes déclenchaient des appels redondants et des écrans qui restaient vides quand une source répondait lentement. J'ai revu les appels, regroupé les requêtes par période et rendu les états de chargement explicites.",
+        result:
+          "Les données arrivent au bon endroit, les comparaisons restent utilisables même si une source traîne, et les temps de chargement sont maîtrisés.",
+        valueAdded:
+          "J'ai gardé des contrats compréhensibles côté front, ce qui a limité les régressions lors des évolutions.",
+        projectId: "admin-analysis-page",
+      },
+      {
+        title: "Unifier plusieurs sources de données",
+        body: "Toujours sur cette page d'analyse, les indicateurs provenaient de plusieurs endpoints aux formats différents : historiques de fréquentation, agrégats par site et référentiels de lieux. J'ai normalisé les réponses côté front, isolé les cas d'erreur par source et documenté les champs attendus.",
+        result:
+          "L'écran affiche des indicateurs cohérents même quand une source secondaire manque, et l'ajout d'un nouveau type de donnée ne casse plus l'existant.",
+        valueAdded:
+          "J'ai appris à traiter une intégration comme un contrat explicite, avec ses formats, ses absences et ses erreurs.",
+        projectId: "admin-analysis-page",
+      },
+    ],
+    selfCritique: {
+      mastery: "Bonne maîtrise lorsque l'API est correctement contractée et documentée.",
+      margin:
+        "Je dois encore progresser sur la gestion des pannes partielles et sur la traçabilité des échanges. Une intégration réussie en environnement nominal peut devenir fragile dès qu'un service ralentit ou renvoie un format inattendu.",
+      contextualization:
+        "Sur un produit interne, je privilégie la clarté et la rapidité de mise au point ; sur un service exposé à l'extérieur, je durcis la validation, les délais d'attente et les messages d'erreur.",
+      priority:
+        "Très visible dans mon profil : elle relie mes compétences front, back et infrastructure.",
+      acquisitionSpeed:
+        "Progression régulière, accélérée par la multiplication des contextes (métier, marketing, services tiers).",
+      advice:
+        "Une intégration solide se juge sur ses pannes, pas sur son chemin nominal. Je documente désormais les erreurs et les champs optionnels au moment de l'intégration, parce que c'est là que le front et le back se désynchronisent le plus vite.",
+    },
+    evolution: {
+      targetLevel:
+        "Concevoir des intégrations résilientes et observables, avec des contrats explicites et des stratégies de reprise assumées.",
+      trainings: [
+        "En cours — Renforcement des contrats typés et de la validation aux frontières",
+        "Prévu — Approfondissement des patterns de résilience réseau",
+      ],
     },
     relatedProjectIds: [
       "template-monorepo",
@@ -141,37 +231,58 @@ const baseSkills: Skill[] = [
     name: "Angular",
     category: "technique",
     level: 84,
-    shortDescription: "Construire des interfaces solides sur des applis métier.",
+    shortDescription: "Construire des interfaces solides sur des applications métier.",
     definition:
-      "J'utilise Angular surtout dans des contextes métier où la structure compte autant que la vitesse d'exécution.",
+      "J'utilise Angular en entreprise sur des applications métier où la structure compte autant que la vitesse d'exécution : écrans d'administration, tableaux de bord, formulaires riches. La compétence ne se limite pas au framework : elle demande de comprendre les états, les règles métier et les composants partagés. Le framework évolue vite — signaux, composants standalone, nouvelles APIs de contrôle de flux — et cette accélération rend la veille indispensable pour ne pas figer une base sur des patterns déjà condamnés.",
+    improvement:
+      "Aller plus loin sur les patterns d'architecture Angular et sur la migration complète vers les signaux.",
     anecdotes: [
       {
-        title: "Migration AngularJS → Angular 18",
-        body: "J'ai repris un monolithe ancien chez Affluences avec une logique de migration progressive.",
-        result: "J'ai pu travailler sur une base moderne sans repartir de zéro.",
-        valueAdded: "J'ai appris à faire évoluer une app Angular sans casser les usages existants.",
+        title: "Faire cohabiter deux versions du framework",
+        body: "Sur un monolithe AngularJS, j'ai participé à une migration progressive vers Angular 18, avec un BFF pour centraliser les appels et une bascule zone par zone.",
+        result:
+          "Le produit a continué à livrer des fonctionnalités pendant la transition, sans arrêt de service.",
+        valueAdded:
+          "J'ai contribué à une trajectoire de modernisation réaliste plutôt qu'à une réécriture risquée.",
         projectId: "angularjs-angular18-migration",
       },
       {
-        title: "Écrans métier",
-        body: "J'ai aussi utilisé Angular pour des pages ciblées comme les écrans d'analyse.",
-        result: "Les interfaces sont restées plus lisibles et plus simples à maintenir.",
-        valueAdded: "Je garde mieux le cap entre UX, structure du code et contraintes métier.",
+        title: "Rendre un écran d'analyse lisible",
+        body: "J'ai travaillé sur un écran métier dense, en réorganisant les composants et la hiérarchie des informations pour rendre les comparaisons immédiatement compréhensibles.",
+        result:
+          "Les utilisateurs métier ont gagné en lisibilité et les évolutions suivantes se sont appuyées sur des composants plus clairs.",
+        valueAdded:
+          "J'ai relié les contraintes métier à une structure de composants simple à maintenir.",
         projectId: "admin-analysis-page",
       },
     ],
     selfCritique: {
-      mastery: "Bonne maîtrise sur les usages concrets.",
-      priority: "Importante dans mon parcours.",
-      advice: "Angular devient vraiment utile quand on garde une architecture simple.",
+      mastery:
+        "Bonne maîtrise des usages concrets : composants, services, formulaires, routing et intégration d'API.",
+      margin:
+        "Ma marge de progression concerne l'architecture avancée (état complexe, découpage de modules) et la maîtrise complète des nouveautés du framework. Ma compétence est plus solide sur un produit existant que sur la conception complète d'une application Angular neuve.",
+      contextualization:
+        "Sur une base existante, je privilégie l'intégration progressive et le respect des conventions locales ; sur un nouveau projet, je choisirais une structure plus stricte et plus moderne.",
+      priority:
+        "Importante dans mon parcours, car elle porte une grande partie de mon expérience produit en entreprise.",
+      acquisitionSpeed:
+        "Acquisition progressive, avec un vrai accélérateur lors de la migration AngularJS vers Angular 18.",
+      advice:
+        "Angular récompense la sobriété. Je résiste à empiler les abstractions : un composant lisible et un service clair valent mieux qu'une couche d'indirection supplémentaire, surtout quand l'équipe qui reprendra le code n'est pas celle qui l'a écrit.",
     },
-    useFor: "Des interfaces métiers avec beaucoup d'états, de règles et de composants partagés.",
-    avoidFor: "Les mini-pages jetables ou les POCs ultra courts où le cadre devient trop lourd.",
     evolution: {
-      targetLevel: "Aller plus loin sur les patterns d'architecture.",
-      trainings: ["Approfondir les bonnes pratiques Angular"],
+      targetLevel:
+        "Maîtriser les patterns d'architecture Angular modernes et conduire sereinement une migration complète vers les signaux.",
+      trainings: [
+        "En cours — Approfondissement des bonnes pratiques Angular et des composants standalone",
+        "Prévu — Expérimentation sur les signaux et la gestion d'état",
+      ],
     },
-    relatedProjectIds: ["angularjs-angular18-migration", "admin-analysis-page"],
+    relatedProjectIds: [
+      "angularjs-angular18-migration",
+      "admin-analysis-page",
+      "admin-continuous-refactor",
+    ],
   },
   {
     id: "nest-development",
@@ -180,115 +291,52 @@ const baseSkills: Skill[] = [
     level: 82,
     shortDescription: "Structurer des backends propres et lisibles.",
     definition:
-      "J'aime NestJS pour sa façon de cadrer les backends sans me forcer à écrire un code trop bavard.",
+      "NestJS est mon cadre de prédilection pour poser un backend compréhensible : modules, services, contrôleurs, validation et injection de dépendances. En entreprise, je l'ai utilisé pour construire des BFF et des API métier qui restent simples à faire évoluer. Le framework reste très présent dans l'écosystème Node : les versions se succèdent régulièrement et l'intérêt pour les architectures modulaires en fait un choix courant pour des backends d'équipe, à condition de ne pas confondre structure et complexité.",
+    improvement:
+      "Mieux découpler les modules et rendre les services plus faciles à tester isolément.",
     anecdotes: [
       {
-        title: "BFF pour la migration Affluences",
-        body: "J'ai utilisé NestJS comme backend for frontend pour centraliser la logique serveur.",
-        result: "Le front s'est appuyé sur une couche plus claire.",
-        valueAdded: "J'ai simplifié l'intégration sans multiplier les points d'entrée.",
+        title: "Un BFF pour stabiliser une migration",
+        body: "J'ai utilisé NestJS comme backend for frontend pendant la migration d'une application AngularJS, afin de centraliser la logique serveur et d'exposer une couche plus claire au front.",
+        result:
+          "Le front s'est appuyé sur une interface serveur unique au lieu de multiplier les appels directs.",
+        valueAdded:
+          "J'ai réduit les points d'entrée et simplifié l'intégration pendant une période de transition technique.",
         projectId: "angularjs-angular18-migration",
       },
       {
-        title: "Base API du template perso",
-        body: "Mon template de monorepo repose aussi sur une API NestJS prête à repartir.",
-        result: "Je peux démarrer plus vite avec une architecture déjà cadrée.",
-        valueAdded: "Je réutilise une structure qui a déjà fait ses preuves chez moi.",
+        title: "Une base d'API réutilisable",
+        body: "Mon socle de démarrage embarque une API NestJS structurée pour l'authentification, les contrats typés et les conventions communes. En la réutilisant sur un deuxième projet, j'ai buté sur des modules trop couplés : j'ai revu les frontières, extrait la configuration partagée et documenté le rôle de chaque module.",
+        result:
+          "Un nouveau projet démarre avec une architecture backend cohérente, et les premiers changements ne se propagent plus dans tout le dépôt.",
+        valueAdded:
+          "J'ai transformé des choix dispersés en une base réutilisable, documentée et réellement éprouvée sur plusieurs projets.",
         projectId: "template-monorepo",
       },
     ],
     selfCritique: {
-      mastery: "Bonne maîtrise pour les API métier.",
-      priority: "Utile partout où il faut structurer un backend solide.",
-      advice: "Un backend NestJS reste meilleur quand il sert le besoin avant le cadre.",
+      mastery:
+        "Bonne maîtrise pour des API métier : modules, validation, authentification et intégration de contrats.",
+      margin:
+        "Je dois progresser sur le découpage fin des domaines et sur les tests d'intégration. Sur un backend qui grossit, la structure initiale peut devenir un frein si les frontières entre modules ne sont pas assez explicites.",
+      contextualization:
+        "Sur un petit service, j'allège le cadre ; sur un produit multi-modules, je durcis les conventions et l'isolation des domaines.",
+      priority:
+        "Utile partout où il faut structurer un backend solide et compréhensible par une équipe.",
+      acquisitionSpeed:
+        "Progression constante, portée par des projets personnels qui me font pratiquer des cas plus variés que la seule production.",
+      advice:
+        "Le cadre ne fait pas l'architecture. Je pars des cas d'usage réels et je n'ajoute une abstraction que lorsqu'elle supprime une répétition observée ; sinon les modules deviennent une taxe payée par tous les futurs lecteurs.",
     },
-    useFor: "Structurer des APIs, des BFF et des services lisibles.",
-    avoidFor: "Les petits scripts ou les tâches ponctuelles où un cadre complet serait excessif.",
     evolution: {
-      targetLevel: "Écrire des backends encore plus simples à tester.",
-      trainings: ["Approfondir les patterns NestJS"],
+      targetLevel:
+        "Concevoir des backends modulaires, testables et observables, avec des frontières de domaine explicites.",
+      trainings: [
+        "Terminé — Approfondissement des patterns NestJS et de l'architecture hexagonale",
+        "En cours — Pratique des tests d'intégration sur API",
+      ],
     },
     relatedProjectIds: ["template-monorepo", "angularjs-angular18-migration"],
-  },
-  {
-    id: "docker-compose",
-    name: "Docker & Compose",
-    category: "technique",
-    level: 79,
-    shortDescription: "Rendre les environnements reproductibles et simples à lancer.",
-    definition:
-      "J'utilise Docker quand je veux éviter les installations manuelles qui finissent par diverger.",
-    anecdotes: [
-      {
-        title: "Template de démarrage",
-        body: "Le template démarre avec Docker et Compose pour lancer le front, l'API et les services utiles.",
-        result: "Le projet est beaucoup plus simple à reprendre sur une nouvelle machine.",
-        valueAdded: "J'ai évité au projet de dépendre de trucs installés à la main.",
-        projectId: "template-monorepo",
-      },
-      {
-        title: "Plateforme de déploiement",
-        body: "Le projet self-hosted m'oblige à penser l'orchestration des services proprement.",
-        result: "Je garde une vision plus claire de ce qui tourne.",
-        valueAdded: "Docker m'aide à garder un projet plus portable.",
-        projectId: "self-hosted-deployment-platform",
-      },
-    ],
-    selfCritique: {
-      mastery: "Bonne maîtrise pratique.",
-      priority: "Très utile pour garder des projets reproductibles.",
-      advice: "Docker doit simplifier l'accès au projet, pas le compliquer.",
-    },
-    useFor: "Reproduire un environnement de dev ou d'intégration sans friction.",
-    avoidFor: "Emballer artificiellement des composants simples qui peuvent tourner nativement.",
-    evolution: {
-      targetLevel: "Rendre mes setups encore plus rapides à lancer.",
-      trainings: ["Approfondir l'orchestration locale"],
-    },
-    relatedProjectIds: ["template-monorepo", "self-hosted-deployment-platform"],
-  },
-  {
-    id: "api-integration-development",
-    name: "Intégration d'API",
-    category: "technique",
-    level: 88,
-    shortDescription: "Faire dialoguer proprement plusieurs systèmes.",
-    definition:
-      "J'aime brancher des systèmes entre eux sans transformer l'intégration en usine à gaz.",
-    anecdotes: [
-      {
-        title: "Affluences",
-        body: "J'ai travaillé sur des intégrations d'API pour alimenter des pages d'analyse et des interfaces métier.",
-        result: "Les données sont arrivées au bon endroit avec des flux plus clairs.",
-        valueAdded: "J'ai gardé les contrats lisibles.",
-        projectId: "admin-analysis-page",
-      },
-      {
-        title: "Sitel Group",
-        body: "J'ai intégré Facebook, Twitter et Twilio dans un contexte d'alternance.",
-        result: "Le produit a pu centraliser plusieurs canaux.",
-        valueAdded: "J'ai appris à composer avec des APIs différentes.",
-        projectId: "angularjs-angular18-migration",
-      },
-    ],
-    selfCritique: {
-      mastery: "Bonne maîtrise quand l'API est proprement contractée.",
-      priority: "Très visible dans mon profil.",
-      advice: "Documenter les erreurs avant qu'elles ne deviennent invisibles.",
-    },
-    useFor: "Brancher proprement un front, un backend et des services externes.",
-    avoidFor: "Ajouter une couche d'intégration quand le besoin est encore flou.",
-    evolution: {
-      targetLevel: "Rendre mes intégrations plus résilientes.",
-      trainings: ["Renforcer ma pratique des contrats typés"],
-    },
-    relatedProjectIds: [
-      "template-monorepo",
-      "angularjs-angular18-migration",
-      "admin-analysis-page",
-      "admin-continuous-refactor",
-      "self-hosted-deployment-platform",
-    ],
   },
   {
     id: "dx-improvement",
@@ -296,33 +344,51 @@ const baseSkills: Skill[] = [
     category: "technique",
     level: 82,
     shortDescription: "Rendre le travail technique plus fluide pour les développeurs.",
-    definition: "L'expérience développeur détermine si une équipe avance vite sans se fatiguer.",
+    definition:
+      "L'expérience développeur regroupe tout ce qui permet à une équipe d'avancer sans friction : conventions, outillage, documentation, structure du code, automatisation et qualité des messages d'erreur. En entreprise, cela se traduit par des refactorings réguliers et des conventions plus claires ; sur mes projets personnels, par un socle de démarrage complet. Le sujet gagne en visibilité avec la multiplication des outils et des assistants de code : le DX n'est plus un confort, c'est un levier de qualité et d'attractivité pour les équipes.",
+    improvement:
+      "Mieux mesurer l'impact réel des améliorations de DX et documenter les décisions d'architecture.",
     anecdotes: [
       {
-        title: "Template repo",
-        body: "J'ai construit un monorepo qui rassemble Docker, auth, ORPC, packages partagés et conventions communes.",
-        result: "Je repars d'une base solide pour mes futurs projets.",
-        valueAdded: "J'ai transformé des choix dispersés en une base cohérente.",
+        title: "Un socle qui supprime les décisions répétitives",
+        body: "J'ai construit un monorepo qui rassemble Docker, authentification, contrats typés, packages partagés et conventions communes. L'objectif était de ne plus repartir de zéro à chaque projet.",
+        result:
+          "Le temps de démarrage est passé de plusieurs jours à quelques heures, avec une base cohérente dès le premier commit.",
+        valueAdded:
+          "J'ai transformé des choix dispersés en une fondation réutilisable, documentée et testable.",
         projectId: "template-monorepo",
       },
       {
-        title: "Refactoring continu",
-        body: "Sur l'administration Affluences, je rends souvent le code plus simple à reprendre.",
-        result: "Les zones touchées sortent souvent plus propres qu'à l'arrivée.",
-        valueAdded: "J'essaie de laisser une base plus saine que celle que j'ai trouvée.",
+        title: "Laisser le code plus propre qu'à l'arrivée",
+        body: "Sur l'administration d'un produit existant, une zone touchée pour une correction mineure accumulait des règles de lint désactivées et des composants dupliqués. J'ai profité de l'intervention pour réaligner les règles, fusionner les doublons et documenter le pattern retenu.",
+        result:
+          "La zone modifiée est sortie plus propre, et la fonctionnalité suivante s'y est intégrée sans rouvrir les mêmes questions.",
+        valueAdded:
+          "J'ai installé un réflexe d'amélioration continue plutôt qu'une accumulation de dette silencieuse.",
         projectId: "admin-continuous-refactor",
       },
     ],
     selfCritique: {
-      mastery: "Très bonne intuition sur ce qui ralentit un développeur.",
-      priority: "Sujet central dans ma manière de travailler.",
-      advice: "Le bon DX est invisible.",
+      mastery:
+        "Très bonne intuition sur ce qui ralentit un développeur au quotidien : démarrage, build, conventions, lisibilité.",
+      margin:
+        "Ma marge de progression porte sur la mesure : je sais souvent ce qui est pénible, mais je quantifie encore peu le gain réel. Le DX est aussi très dépendant du contexte humain : une convention excellente sur un projet peut être contre-productive dans une équipe qui ne la partage pas.",
+      contextualization:
+        "Sur un projet individuel, j'optimise fortement l'outillage ; en équipe, je privilégie les changements progressifs et adoptés plutôt que les révolutions techniques.",
+      priority:
+        "Sujet central dans ma manière de travailler, au croisement du code, de l'infrastructure et de la pédagogie.",
+      acquisitionSpeed:
+        "Progression rapide grâce à mes projets personnels, qui me servent de laboratoire pour tester des outils avant de les proposer.",
+      advice:
+        "Le bon DX est invisible : on ne le remarque que lorsqu'il manque. Je commence par supprimer une friction observée — un démarrage manuel, une erreur muette — plutôt que d'ajouter un outil parce qu'il est populaire.",
     },
-    useFor: "Réduire les frictions de démarrage, de build et de maintenance.",
-    avoidFor: "Multiplier les outils quand un simple script ou une convention suffit.",
     evolution: {
-      targetLevel: "Construire des bases prêtes à démarrer vite.",
-      trainings: ["Approfondir les patterns de monorepo"],
+      targetLevel:
+        "Construire des bases prêtes à démarrer vite, avec des décisions d'architecture documentées et un impact mesurable sur le temps d'intégration.",
+      trainings: [
+        "En cours — Approfondissement des patterns de monorepo",
+        "Terminé — Pratique de la documentation d'architecture et des décisions techniques",
+      ],
     },
     relatedProjectIds: [
       "template-monorepo",
@@ -331,308 +397,112 @@ const baseSkills: Skill[] = [
     ],
   },
   {
-    id: "reusable-tooling",
-    name: "Outils partagés",
+    id: "docker-compose",
+    name: "Docker & environnements reproductibles",
     category: "technique",
-    level: 81,
-    shortDescription: "Extraire ce qui revient souvent pour le rendre partageable.",
+    level: 79,
+    shortDescription: "Rendre les environnements reproductibles et simples à lancer.",
     definition:
-      "Quand un morceau de code revient souvent, j'aime le sortir en package ou en outil réutilisable.",
+      "Docker et Compose me servent à décrire un environnement plutôt qu'à le reconstruire à la main sur chaque machine : services applicatifs, base de données, reverse proxy et dépendances. En contexte professionnel, cette compétence évite les divergences entre postes et facilite l'intégration ; sur mes projets, elle permet de reproduire une plateforme complète localement. Le sujet revient au premier plan avec la volonté de reprendre la main sur l'infrastructure : auto-hébergement, déploiements reproductibles et maîtrise des données redeviennent des critères de choix.",
+    improvement:
+      "Approfondir l'orchestration multi-services et la gestion des secrets en environnement conteneurisé.",
     anecdotes: [
       {
-        title: "Packages partagés",
-        body: "J'ai organisé des packages communs pour ESLint, Prettier, TypeScript, Vitest, l'UI et les utilitaires.",
-        result: "Les futurs projets partent avec une base déjà pensée pour être cohérente.",
-        valueAdded: "J'ai empaqueté de la répétition en outils réutilisables.",
+        title: "Un démarrage en une commande",
+        body: "Le socle de démarrage lance le front, l'API et les services utiles via Docker Compose, avec une configuration commune.",
+        result:
+          "Un nouveau développeur peut reprendre le projet sur une machine neuve sans installation manuelle.",
+        valueAdded:
+          "J'ai supprimé la dépendance à des outils installés à la main et réduit les écarts entre environnements.",
         projectId: "template-monorepo",
       },
       {
-        title: "Approche package-first",
-        body: "Je pense souvent en composants et helpers réutilisables.",
-        result: "Les chantiers suivants démarrent plus vite.",
-        valueAdded: "Je laisse derrière moi des briques utiles.",
+        title: "Penser l'orchestration d'une plateforme",
+        body: "Sur ma plateforme de déploiement auto-hébergée, un service qui démarrait avant la base globale provoquait des échecs au redémarrage du cluster. J'ai revu l'ordre de démarrage, rendu les dépendances explicites et ajouté des codes de sortie lisibles pour que l'orchestrateur sache quand réessayer.",
+        result:
+          "La plateforme redémarre dans un ordre prévisible, et une panne de dépendance devient un échec explicite au lieu d'un service bloqué.",
+        valueAdded:
+          "Docker m'aide à garder un projet portable et à rendre les déploiements reproductibles, y compris quand plusieurs nœuds entrent en jeu.",
         projectId: "self-hosted-deployment-platform",
       },
     ],
     selfCritique: {
-      mastery: "Bonne maîtrise quand le besoin est récurrent.",
-      priority: "Soutient mon goût du DX et du monorepo.",
-      advice: "Ne pas extraire trop tôt.",
+      mastery:
+        "Bonne maîtrise pratique : images, volumes, réseaux, Compose et orchestration locale.",
+      margin:
+        "Je dois progresser sur les sujets de production : gestion des secrets, montée en charge, supervision et stratégies de sauvegarde. Ma compétence est solide pour reproduire un environnement, plus fragile sur l'exploitation à long terme.",
+      contextualization:
+        "En local, je privilégie la simplicité et la vitesse de démarrage ; en production, la robustesse, la sécurité et l'observabilité deviennent prioritaires.",
+      priority:
+        "Très utile pour garder des projets reproductibles et pour comprendre les couches d'infrastructure.",
+      acquisitionSpeed:
+        "Progression régulière, accélérée par le projet de plateforme auto-hébergée.",
+      advice:
+        "Un Compose minimal qui démarre vaut mieux qu'une orchestration complète qui ne se lance pas. J'ajoute des services seulement quand ils apportent un confort mesurable, et je documente l'ordre de démarrage avant de multiplier les conteneurs.",
     },
-    useFor: "Rendre réutilisable ce qui revient souvent dans plusieurs projets.",
-    avoidFor: "Extraire un package avant d'avoir vraiment un motif répété.",
     evolution: {
-      targetLevel: "Créer des briques plus simples à adopter.",
-      trainings: ["Approfondir la structuration de packages internes"],
+      targetLevel:
+        "Maîtriser l'orchestration de services en production, avec supervision, secrets et procédures de reprise.",
+      trainings: [
+        "En cours — Approfondissement de l'orchestration locale et multi-nœuds",
+        "Prévu — Pratique de la sécurité des environnements conteneurisés",
+      ],
     },
-    relatedProjectIds: [
-      "template-monorepo",
-      "self-hosted-deployment-platform",
-      "admin-continuous-refactor",
-    ],
+    relatedProjectIds: ["template-monorepo", "self-hosted-deployment-platform"],
   },
   {
-    id: "database-management",
-    name: "Conception de données",
-    category: "technique",
-    level: 76,
-    shortDescription: "Penser les données avant d'écrire la moindre requête.",
-    definition: "J'aime structurer les données de façon simple, cohérente et durable.",
-    anecdotes: [
-      {
-        title: "Données d'analyse",
-        body: "J'ai travaillé sur des écrans capables de lire des métriques d'affluence et de les comparer.",
-        result: "Les utilisateurs métiers lisent mieux les tendances.",
-        valueAdded: "J'ai transformé des données techniques en information exploitable.",
-        projectId: "admin-analysis-page",
-      },
-      {
-        title: "Base du template",
-        body: "Dans mon template, je prépare la place de la base, des migrations et de la logique de données dès le début.",
-        result: "Je n'ai pas à recoller la couche data après coup.",
-        valueAdded: "Je gagne du temps tout en gardant une structure saine.",
-        projectId: "template-monorepo",
-      },
-    ],
-    selfCritique: {
-      mastery: "Maîtrise correcte avec attention à la lisibilité.",
-      priority: "Importante pour les produits durables.",
-      advice: "Un schéma simple vaut mieux qu'un modèle trop ambitieux.",
-    },
-    useFor: "Modéliser une donnée métier claire et éviter les requêtes bancales.",
-    avoidFor: "Sur-modéliser un besoin encore instable.",
-    evolution: {
-      targetLevel: "Aller vers des schémas plus robustes.",
-      trainings: ["Approfondir la modélisation des données"],
-    },
-    relatedProjectIds: [
-      "template-monorepo",
-      "admin-analysis-page",
-      "self-hosted-deployment-platform",
-    ],
-  },
-  {
-    id: "automation-scripting",
-    name: "Automatisation",
-    category: "technique",
-    level: 74,
-    shortDescription: "Réduire les gestes répétitifs et fiabiliser les routines.",
+    id: "curiosity-learning",
+    name: "Curiosité",
+    category: "humaine",
+    level: 92,
+    shortDescription: "Apprendre en autonomie et aller chercher l'information soi-même.",
     definition:
-      "J'aime automatiser ce qui peut l'être : lancement de projets, scripts de build, orchestration Docker.",
+      "La curiosité, dans mon travail, consiste à comprendre un sujet avant de l'utiliser : lire la documentation, comparer les approches, tester des hypothèses et accepter de revenir sur une conviction. En entreprise, elle permet de ne pas dépendre uniquement des habitudes de l'équipe. Dans un métier où les outils et les pratiques évoluent vite — frameworks, infrastructures, assistants de code — elle conditionne la capacité à rester utile. Elle doit néanmoins rester cadrée par un objectif, sinon elle devient de la dispersion.",
+    improvement: "Structurer davantage ma veille et mes apprentissages pour éviter la dispersion.",
     anecdotes: [
       {
-        title: "Orchestration Docker",
-        body: "J'ai structuré le lancement du projet pour que les services démarrent ensemble.",
-        result: "Le projet est plus simple à reprendre.",
-        valueAdded: "J'ai rendu le démarrage plus fiable.",
-        projectId: "template-monorepo",
-      },
-      {
-        title: "Déploiement self-hosted",
-        body: "Le projet m'oblige à penser des routines de déploiement plus propres.",
-        result: "Je vais vers une orchestration plus claire.",
-        valueAdded: "Je transforme des procédures répétitives en routines plus sûres.",
+        title: "Apprendre un domaine en construisant",
+        body: "Ma plateforme de déploiement auto-hébergée m'a obligé à apprendre des sujets que je n'avais pas pratiqués en entreprise : orchestration multi-nœuds, protocoles de coordination, reverse proxy et sécurité des déploiements.",
+        result: "J'ai pu transformer un ensemble de concepts en un socle fonctionnel et documenté.",
+        valueAdded:
+          "J'ai appris par la pratique, en acceptant de passer par des étapes d'essai et de correction.",
         projectId: "self-hosted-deployment-platform",
       },
-    ],
-    selfCritique: {
-      mastery: "Bonne maîtrise pratique.",
-      priority: "Aide à gagner du temps et à éviter les erreurs.",
-      advice: "Automatiser seulement ce qui est stable.",
-    },
-    useFor: "Outiller les tâches répétitives et les démarrages de projet.",
-    avoidFor: "Automatiser un processus qui change toutes les deux semaines.",
-    evolution: {
-      targetLevel: "Créer des automatisations plus fiables.",
-      trainings: ["Approfondir les outils de script"],
-    },
-    relatedProjectIds: ["template-monorepo", "self-hosted-deployment-platform"],
-  },
-  {
-    id: "react-nextjs",
-    name: "React / Next.js",
-    category: "technique",
-    level: 78,
-    shortDescription: "Construire des interfaces et des parcours cohérents côté web.",
-    definition:
-      "Je travaille avec React et Next.js pour construire des pages lisibles et faciles à faire évoluer.",
-    anecdotes: [
       {
-        title: "Showcase personnel",
-        body: "Le portfolio lui-même est construit comme un vrai produit web.",
-        result: "J'obtiens une vitrine qui me sert aussi de terrain d'expérimentation.",
-        valueAdded: "Je montre mes projets dans une interface que je maîtrise de bout en bout.",
+        title: "Tester avant d'adopter",
+        body: "Avant d'intégrer un outil à mon socle, j'ai comparé deux solutions d'orchestration sur des critères concrets : coût de configuration, compatibilité avec l'existant et maintenance à prévoir. Le premier essai a révélé une dépendance trop lourde, et je suis revenu à une option plus simple.",
+        result:
+          "Les choix techniques de mes projets sont plus cohérents et plus simples à défendre.",
+        valueAdded:
+          "Je limite les dépendances adoptées par effet de mode et je privilégie celles qui apportent un gain concret.",
         projectId: "template-monorepo",
       },
     ],
     selfCritique: {
-      mastery: "Bonne maîtrise sur les patterns de composants.",
-      priority: "Très utile pour mes projets web.",
-      advice: "Garder les composants simples.",
+      mastery:
+        "C'est probablement ma compétence la plus naturelle : j'apprends vite et j'aime comprendre le fond.",
+      margin:
+        "Ma marge de progression est l'organisation : la curiosité peut devenir une fuite en avant si elle n'est pas reliée à un livrable. J'ai encore tendance à ouvrir plusieurs sujets en parallèle.",
+      contextualization:
+        "Dans un contexte d'exploration, je laisse une grande place à l'expérimentation ; dans un contexte de production, je la canalise vers des choix vérifiés et documentés.",
+      priority:
+        "Elle alimente toutes les autres compétences et explique une bonne partie de ma progression technique.",
+      acquisitionSpeed: "Rapide lorsque le sujet me passionne ou qu'il résout un problème concret.",
+      advice:
+        "Explorer sans conclure revient à ne rien apprendre. Je termine désormais chaque exploration par une trace écrite ou un petit livrable, même imparfait, pour transformer la curiosité en compétence réutilisable.",
     },
-    useFor: "Construire des écrans produits et des parcours lisibles.",
-    avoidFor: "Passer du temps sur du polish graphique quand le fond n'est pas prêt.",
     evolution: {
-      targetLevel: "Aller plus loin sur la structure et les performances.",
-      trainings: ["Renforcer ma pratique des patterns Next.js"],
-    },
-    relatedProjectIds: ["template-monorepo", "self-hosted-deployment-platform"],
-  },
-  {
-    id: "git-github",
-    name: "Git / GitHub",
-    category: "technique",
-    level: 87,
-    shortDescription: "Garder un historique lisible et travailler proprement à plusieurs.",
-    definition:
-      "Git me sert au quotidien pour organiser mes branches, relire mes changements et garder une trace claire.",
-    anecdotes: [
-      {
-        title: "Travail en continu sur Affluences",
-        body: "Quand je fais du refactoring, je m'appuie sur des commits propres et des PR faciles à relire.",
-        result: "Les changements sont plus simples à suivre.",
-        valueAdded: "Je garde l'historique compréhensible.",
-        projectId: "admin-continuous-refactor",
-      },
-    ],
-    selfCritique: {
-      mastery: "Très bonne maîtrise au quotidien.",
-      priority: "Fondamental.",
-      advice: "Des commits courts et lisibles valent mieux qu'un historique opaque.",
-    },
-    useFor: "Tracer le travail, relire proprement, collaborer et revenir en arrière si besoin.",
-    avoidFor: "Faire des commits énormes qui mélangent tout.",
-    evolution: {
-      targetLevel: "Mieux utiliser l'historique pour raconter le travail.",
-      trainings: ["Approfondir les workflows de revue"],
-    },
-    relatedProjectIds: ["template-monorepo", "admin-continuous-refactor"],
-  },
-  {
-    id: "clean-code",
-    name: "Code propre",
-    category: "technique",
-    level: 83,
-    shortDescription: "Écrire du code qu'on a envie de relire.",
-    definition: "Le code propre, c'est surtout du code qu'on peut relire sans fatigue.",
-    anecdotes: [
-      {
-        title: "Refactoring continu",
-        body: "Sur l'admin Affluences, je simplifie le code au fil des modifications.",
-        result: "Les zones touchées restent plus respirables.",
-        valueAdded: "J'améliore la base au lieu de seulement ajouter une feature.",
-        projectId: "admin-continuous-refactor",
-      },
-    ],
-    selfCritique: {
-      mastery: "Bonne sensibilité au lisible et au simple.",
-      priority: "Très importante pour mes projets long terme.",
-      advice: "Le clean code est une forme de respect pour le lecteur.",
-    },
-    useFor: "Améliorer les zones que je touche déjà et garder le code respirable.",
-    avoidFor: "Réécrire pour réécrire sans valeur ajoutée.",
-    evolution: {
-      targetLevel: "Mieux arbitrer ce qui mérite d'être simplifié tout de suite.",
-      trainings: ["Continuer à pratiquer le refactoring"],
-    },
-    relatedProjectIds: ["admin-continuous-refactor", "template-monorepo"],
-  },
-  {
-    id: "ui-ux",
-    name: "UI / UX",
-    category: "technique",
-    level: 72,
-    shortDescription: "Rendre l'interface compréhensible et agréable à parcourir.",
-    definition:
-      "Je fais attention aux hiérarchies visuelles, aux espaces et à la manière dont on parcourt une page.",
-    anecdotes: [
-      {
-        title: "Page d'analyse",
-        body: "L'écran d'analyse Affluences m'a demandé de simplifier une quantité de données pour qu'elle reste lisible.",
-        result: "Les métriques sont plus faciles à comprendre rapidement.",
-        valueAdded: "J'ai gardé l'interface utile sans la surcharger.",
-        projectId: "admin-analysis-page",
-      },
-    ],
-    selfCritique: {
-      mastery: "Maîtrise fonctionnelle, avec une vraie attention au rendu.",
-      priority: "Importante pour les produits que je montre ou utilise.",
-      advice: "Une bonne UI fait moins d'effet qu'une mauvaise, et c'est plutôt bon signe.",
-    },
-    useFor: "Hiérarchiser l'information et guider l'œil sur une page.",
-    avoidFor: "Chercher à faire joli quand la lisibilité passe avant tout.",
-    evolution: {
-      targetLevel: "Mieux traduire les intentions produit en interface claire.",
-      trainings: ["Poursuivre la veille sur les patterns d'interface"],
-    },
-    relatedProjectIds: ["admin-analysis-page", "template-monorepo"],
-  },
-  {
-    id: "adaptability-flexibility",
-    name: "Adaptabilité",
-    category: "humaine",
-    level: 86,
-    shortDescription: "S'ajuster vite sans perdre le cap.",
-    definition:
-      "Je change facilement de contexte, de stack ou de contrainte quand le projet le demande.",
-    anecdotes: [
-      {
-        title: "Migration AngularJS",
-        body: "J'ai travaillé sur une migration qui demandait d'accepter l'existant tout en poussant vers une base plus moderne.",
-        result: "Le projet a pu évoluer sans repartir de zéro.",
-        valueAdded: "J'ai gardé un équilibre entre legacy et évolution progressive.",
-        projectId: "angularjs-angular18-migration",
-      },
-    ],
-    selfCritique: {
-      mastery: "Bonne maîtrise : je m'adapte vite aux projets et aux contraintes.",
-      priority: "Très utile dans les équipes qui bougent beaucoup.",
-      advice: "L'adaptabilité doit rester guidée par une direction claire.",
-    },
-    useFor: "Changer de contexte sans perdre le fil du projet.",
-    avoidFor: "Accepter n'importe quelle direction au nom de la flexibilité.",
-    evolution: {
-      targetLevel: "Être encore plus à l'aise dans des contextes hybrides.",
-      trainings: ["Continuer à travailler les migrations progressives"],
+      targetLevel:
+        "Mieux organiser ma veille et mes apprentissages, avec des objectifs et des restitutions régulières.",
+      trainings: [
+        "En cours — Structuration de ma recherche personnelle et de ma veille",
+        "Terminé — Pratique de la documentation comme support d'apprentissage",
+      ],
     },
     relatedProjectIds: [
-      "angularjs-angular18-migration",
-      "admin-continuous-refactor",
       "template-monorepo",
-    ],
-  },
-  {
-    id: "communication-listening",
-    name: "Communication",
-    category: "humaine",
-    level: 83,
-    shortDescription: "Faire circuler l'information sans perdre le sens.",
-    definition:
-      "J'essaie de comprendre avant de répondre et de traduire le besoin sans le surcharger.",
-    anecdotes: [
-      {
-        title: "Page d'analyse pour les équipes métier",
-        body: "La refonte d'une page d'analyse m'a demandé d'écouter les besoins et de les traduire en interface claire.",
-        result: "Les utilisateurs ont gagné en lisibilité.",
-        valueAdded: "J'ai transformé une demande métier en interface compréhensible.",
-        projectId: "admin-analysis-page",
-      },
-    ],
-    selfCritique: {
-      mastery: "Bonne maîtrise, surtout quand il faut clarifier un sujet technique.",
-      priority: "Essentielle dans les projets collectifs.",
-      advice: "Parler simplement n'enlève rien à la précision.",
-    },
-    useFor: "Faire circuler le contexte et réduire les malentendus.",
-    avoidFor: "Rester trop abstrait quand un exemple concret aiderait.",
-    evolution: {
-      targetLevel: "Mieux vulgariser mes choix techniques.",
-      trainings: ["Travailler des restitutions plus courtes"],
-    },
-    relatedProjectIds: [
-      "admin-analysis-page",
+      "self-hosted-deployment-platform",
       "angularjs-angular18-migration",
-      "admin-continuous-refactor",
     ],
   },
   {
@@ -642,227 +512,359 @@ const baseSkills: Skill[] = [
     level: 87,
     shortDescription: "Chercher la cause réelle avant de corriger le symptôme.",
     definition:
-      "J'aime comprendre ce qui bloque réellement puis choisir la solution la plus simple.",
+      "Résoudre un problème, c'est d'abord accepter de le comprendre : reproduire, isoler, formuler une hypothèse, puis choisir la correction la plus simple. En entreprise, cette compétence intervient autant sur un bug que sur un désaccord fonctionnel ou une migration bloquée. Elle reste centrale dans un métier où les incidents sont de plus en plus distribués — services tiers, files d'attente, environnements conteneurisés — et où un symptôme visible peut cacher une cause située plusieurs couches plus bas. Elle demande de résister à la tentation du correctif rapide, qui soulage sur le moment mais déplace souvent le problème.",
+    improvement:
+      "Arbitrer plus vite entre une correction immédiate et une correction structurelle.",
     anecdotes: [
       {
-        title: "Refactorings progressifs",
-        body: "Sur le code ancien, je distingue ce qui peut être modernisé tout de suite de ce qui doit attendre.",
-        result: "Le projet avance sans gros arrêt.",
-        valueAdded: "Je choisis les bons points d'entrée.",
+        title: "Découper une migration trop lourde",
+        body: "Face à un monolithe AngularJS difficile à moderniser, la solution évidente était de tout réécrire. J'ai plutôt identifié les zones prioritaires et proposé une migration progressive, avec un BFF pour stabiliser les échanges.",
+        result:
+          "Le produit a continué à fonctionner pendant la transition et l'équipe a pu avancer par petits pas.",
+        valueAdded: "J'ai transformé un problème massif en une suite de décisions soutenables.",
+        projectId: "angularjs-angular18-migration",
+      },
+      {
+        title: "Choisir les bons points d'entrée",
+        body: "Sur une base ancienne, une régression revenait régulièrement sans cause évidente. Plutôt que de corriger l'écran à chaque fois, j'ai tracé le flux jusqu'à une règle de lint désactivée qui masquait un état non initialisé, puis j'ai corrigé la règle et la zone concernée.",
+        result:
+          "Les zones critiques sont améliorées sans bloquer la livraison ni déclencher de régression majeure.",
+        valueAdded:
+          "J'aide l'équipe à prioriser l'effort technique au lieu d'accumuler des refactorings isolés.",
         projectId: "admin-continuous-refactor",
       },
     ],
     selfCritique: {
-      mastery: "Bonne maîtrise, avec un vrai goût pour le diagnostic technique.",
-      priority: "Structurante dans mes projets les plus complexes.",
-      advice: "Une bonne solution est celle qui tient dans le temps.",
+      mastery:
+        "Bonne maîtrise, avec un vrai goût pour le diagnostic technique et la décomposition des problèmes.",
+      margin:
+        "Je peux encore progresser sur la vitesse d'arbitrage et sur l'acceptation de solutions imparfaites mais suffisantes. Ma compétence est plus solide sur les problèmes techniques que sur les situations humaines ambiguës.",
+      contextualization:
+        "Sous forte contrainte de délai, je privilégie un correctif maîtrisé et documenté ; sur un sujet structurant, je prends le temps d'aller à la cause racine.",
+      priority:
+        "Structurante dans mes projets les plus complexes et très liée à ma capacité d'adaptation.",
+      acquisitionSpeed:
+        "Progression continue, nourrie par les migrations longues et les projets personnels.",
+      advice:
+        "Je me demande maintenant ce que le correctif coûtera dans six mois. Un correctif qui revient toutes les deux semaines n'est pas une correction, c'est un symptôme non traité.",
     },
-    useFor: "Trouver la cause racine plutôt que traiter seulement le symptôme.",
-    avoidFor: "Multiplier les correctifs rapides sans comprendre le problème.",
     evolution: {
-      targetLevel: "Renforcer ma capacité à arbitrer vite et proprement.",
-      trainings: ["Continuer à pratiquer les migrations longues"],
+      targetLevel:
+        "Renforcer ma capacité à arbitrer vite et proprement entre correction immédiate et correction structurelle.",
+      trainings: [
+        "Terminé — Pratique des migrations longues et des refactorings progressifs",
+        "En cours — Approfondissement du diagnostic d'incidents en production",
+      ],
     },
     relatedProjectIds: [
+      "angularjs-angular18-migration",
+      "admin-analysis-page",
       "admin-continuous-refactor",
       "self-hosted-deployment-platform",
-      "angularjs-angular18-migration",
     ],
   },
   {
-    id: "curiosity-learning",
-    name: "Curiosité",
+    id: "adaptability-flexibility",
+    name: "Adaptabilité",
     category: "humaine",
-    level: 92,
-    shortDescription: "Apprendre en autonomie et aller chercher l'information soi-même.",
+    level: 86,
+    shortDescription: "S'ajuster vite sans perdre le cap.",
     definition:
-      "J'aime comprendre par moi-même, croiser plusieurs sources et tester les choses directement.",
+      "L'adaptabilité consiste à changer de contexte, de stack ou de contrainte sans perdre le fil du projet. En entreprise, elle est indispensable face aux priorités qui bougent, aux bases legacy et aux équipes qui évoluent. Le contexte actuel l'accentue : les stacks se renouvellent vite, les projets changent de périmètre et les outils d'assistance modifient les habitudes de travail. Elle ne signifie pas accepter n'importe quelle direction : elle doit rester guidée par une compréhension claire de l'objectif.",
+    improvement:
+      "Mieux expliciter mes critères d'adaptation pour éviter de donner l'impression d'accepter toutes les directions.",
     anecdotes: [
       {
-        title: "Auto-formation continue",
-        body: "Je passe du temps à lire, tester et recouper des informations pour progresser.",
-        result: "Je monte vite en compétence quand un nouveau sujet arrive.",
-        valueAdded: "Je n'attends pas d'être formé de l'extérieur.",
-        projectId: "template-monorepo",
+        title: "Accompagner une migration sans repartir de zéro",
+        body: "J'ai travaillé sur une migration qui demandait d'accepter l'existant tout en poussant vers une base plus moderne, avec deux écosystèmes qui cohabitent pendant plusieurs mois.",
+        result: "Le projet a pu évoluer sans réécriture complète et sans arrêt de service.",
+        valueAdded: "J'ai maintenu un équilibre entre respect du legacy et évolution progressive.",
+        projectId: "angularjs-angular18-migration",
+      },
+      {
+        title: "Changer de contexte technique",
+        body: "Mes projets personnels m'ont fait passer d'un front React/Next à une API NestJS, puis à des sujets d'infrastructure et d'orchestration de services. Sur la plateforme de déploiement, il a fallu accepter de travailler sur des protocoles et une sécurité que je n'avais jamais pratiqués en entreprise.",
+        result: "Je peux aborder un nouveau domaine sans attendre une formation descendante.",
+        valueAdded:
+          "Je réduis le temps d'adaptation quand un projet change de périmètre ou de technologie.",
+        projectId: "self-hosted-deployment-platform",
       },
     ],
     selfCritique: {
-      mastery: "C'est probablement ma compétence la plus naturelle.",
-      priority: "Elle alimente toutes les autres.",
-      acquisitionSpeed: "J'apprends vite quand le sujet me passionne.",
-      advice: "Apprendre seul fonctionne mieux quand on prend aussi le temps de consolider.",
+      mastery:
+        "Bonne maîtrise : je m'adapte vite aux projets, aux contraintes et aux changements de priorités.",
+      margin:
+        "Ma marge de progression porte sur le cadrage : trop d'adaptabilité peut diluer les décisions. Je dois mieux distinguer ce qui relève d'un compromis temporaire et ce qui remet en cause l'objectif.",
+      contextualization:
+        "Dans une phase d'exploration, je m'adapte volontiers ; dans une phase de stabilisation, je défends davantage les choix structurants.",
+      priority:
+        "Très utile dans les équipes qui bougent beaucoup et dans les environnements techniques hétérogènes.",
+      acquisitionSpeed:
+        "Progression rapide grâce à la diversité des contextes rencontrés, en entreprise comme en projet personnel.",
+      advice:
+        "L'adaptabilité n'est utile que si elle reste lisible. Je nomme désormais ce qui est négociable, ce qui ne l'est pas, et je documente les compromis temporaires pour qu'ils ne deviennent pas des décisions par défaut.",
     },
-    useFor: "Explorer un sujet, lire, tester et consolider ce que je découvre.",
-    avoidFor: "Chercher le raccourci quand je n'ai pas encore compris le sujet.",
     evolution: {
-      targetLevel: "Mieux organiser ma veille et mes apprentissages.",
-      trainings: ["Structurer ma recherche personnelle"],
+      targetLevel:
+        "Être encore plus à l'aise dans des contextes hybrides, en sachant expliciter mes critères d'arbitrage.",
+      trainings: [
+        "Terminé — Pratique des migrations progressives",
+        "En cours — Travail sur la communication des décisions techniques",
+      ],
     },
     relatedProjectIds: [
       "template-monorepo",
-      "self-hosted-deployment-platform",
       "angularjs-angular18-migration",
+      "admin-continuous-refactor",
+      "self-hosted-deployment-platform",
+    ],
+  },
+  {
+    id: "communication-listening",
+    name: "Communication",
+    category: "humaine",
+    level: 83,
+    shortDescription: "Faire circuler l'information sans perdre le sens.",
+    definition:
+      "Communiquer, dans un contexte technique, c'est comprendre une demande, la reformuler et restituer une solution sans la déformer. En entreprise, cela passe par des échanges avec les équipes métier, la documentation et la revue de code ; sur un projet personnel, par la rédaction des décisions d'architecture. Dans un contexte où les équipes sont souvent distribuées et où les échanges passent de plus en plus par l'écrit et les outils collaboratifs, la communication n'est pas un supplément : elle conditionne la qualité de l'intégration et la confiance dans les choix techniques.",
+    improvement: "Vulgariser plus rapidement et produire des restitutions plus courtes.",
+    anecdotes: [
+      {
+        title: "Traduire un besoin métier en interface",
+        body: "La refonte d'une page d'analyse m'a demandé d'écouter les besoins des équipes métier, de clarifier les indicateurs utiles et de les traduire en hiérarchie visuelle.",
+        result:
+          "Les utilisateurs ont gagné en lisibilité et les échanges suivants se sont appuyés sur un vocabulaire partagé.",
+        valueAdded:
+          "J'ai transformé une demande fonctionnelle complexe en interface compréhensible.",
+        projectId: "admin-analysis-page",
+      },
+      {
+        title: "Écrire les décisions avant de coder",
+        body: "Sur ma plateforme de déploiement, deux choix d'architecture se contredisaient dans les notes. J'ai repris la documentation du monorepo, écrit une décision explicite pour chaque option et supprimé les passages devenus faux avant de poursuivre l'implémentation.",
+        result:
+          "Le projet reste compréhensible et les décisions sont défendables plutôt qu'implicites.",
+        valueAdded: "J'utilise l'écrit pour stabiliser le contexte et éviter les malentendus.",
+        projectId: "self-hosted-deployment-platform",
+      },
+    ],
+    selfCritique: {
+      mastery:
+        "Bonne maîtrise, surtout quand il faut clarifier un sujet technique ou reformuler un besoin métier.",
+      margin:
+        "Je dois progresser sur la concision et sur la communication en situation de désaccord. Ma compétence est plus solide sur l'écrit structuré que sur l'oral improvisé face à un public non technique.",
+      contextualization:
+        "Avec des développeurs, je peux entrer dans le détail technique ; avec des utilisateurs métier, je privilégie les exemples et les conséquences concrètes.",
+      priority:
+        "Essentielle dans les projets collectifs, car une bonne solution mal comprise finit mal utilisée.",
+      acquisitionSpeed:
+        "Progression régulière, nourrie par les échanges métier et la documentation de mes projets.",
+      advice:
+        "Une explication utile part de ce que l'autre doit comprendre ou décider, pas de ce que je veux démontrer. Je réduis désormais mes restitutions à la décision, à ses raisons et à son coût.",
+    },
+    evolution: {
+      targetLevel:
+        "Mieux vulgariser mes choix techniques et produire des restitutions courtes, utiles et partageables.",
+      trainings: [
+        "En cours — Travail de restitutions plus courtes et orales",
+        "Terminé — Pratique de l'écriture de documentation d'architecture",
+      ],
+    },
+    relatedProjectIds: [
+      "angularjs-angular18-migration",
+      "admin-analysis-page",
+      "admin-continuous-refactor",
+      "self-hosted-deployment-platform",
     ],
   },
 ];
 
-export const skills: Skill[] = baseSkills;
-
 export const projects: Project[] = [
   {
     id: "template-monorepo",
-    name: "Template de monorepo",
-    shortDescription: "Une base TurboRepo pour lancer vite des projets web, API et SaaS.",
+    name: "Fondations",
+    shortDescription:
+      "Un monorepo de départ pour lancer vite des projets web, API et SaaS avec des conventions communes.",
     presentation:
-      "Ce monorepo est né d'un constat simple : je perdais trop de temps à reconstruire les mêmes fondations pour chaque nouveau projet. J'ai donc rassemblé dans une seule base cohérente tout ce dont j'ai besoin pour démarrer rapidement : une API NestJS, un front Next.js, des packages partagés pour la config, l'UI et les utilitaires, ainsi qu'une auth centralisée via ORPC. Le tout est orchestré avec Docker pour garantir un environnement reproductible d'un simple `docker-compose up`.",
+      "Ce socle est né d'un constat répété : sur chaque nouveau projet, je reconstruisais les mêmes fondations. J'ai donc rassemblé dans un monorepo cohérent tout ce qui manque au démarrage : une API NestJS, un front Next.js, des packages partagés pour la configuration, l'UI et les utilitaires, une authentification centralisée et une orchestration Docker pour garantir un environnement reproductible.",
     objectives:
-      "L'objectif était double : gagner du temps sur le démarrage des futurs projets et imposer une architecture claire dès le départ. Je voulais éviter la dispersion technique et créer un socle suffisamment générique pour servir de point de départ à des side projects variés, tout en restant assez léger pour ne pas devenir une usine à gaz.",
+      "L'objectif était double : gagner du temps sur les nouveaux projets et imposer une architecture claire dès le premier commit. Le contexte était celui de projets personnels et de prototypes, où la dispersion technique coûte plus cher que l'absence d'outil. L'enjeu consistait à rester générique sans devenir une usine à gaz, pour que le socle serve les projets au lieu de les ralentir.",
+    risks:
+      "Le risque principal est la sur-ingénierie : un socle qui accumule des packages et des conventions finit par ralentir au lieu d'accélérer. J'ai volontairement limité les abstractions aux répétitions réellement observées et gardé la possibilité de retirer une brique.",
+    actors:
+      "Le projet est mené en autonomie, sans commanditaire : je suis à la fois le concepteur et le premier utilisateur. Les choix sont confrontés aux besoins réels de mes autres projets — la plateforme de déploiement et les prototypes qui en dépendent — et aux retours que je recueille en entreprise sur les conventions d'équipe. Les mainteneurs des outils open-source utilisés (Turborepo, NestJS, Next.js, Docker) fournissent la documentation et les correctifs qui orientent les décisions.",
     steps: [
-      "Mise en place de TurboRepo et structuration des packages (config, UI, utils)",
-      "Création de l'API NestJS avec auth ORPC et contrats typés",
-      "Configuration du front Next.js avec Tailwind et composants partagés",
-      "Mise en place de Docker et Docker Compose pour l'orchestration locale",
-      "Documentation des conventions et scripts de bootstrap",
+      "J'ai mis en place Turborepo et structuré les packages de configuration, UI et utilitaires",
+      "J'ai créé une API NestJS avec authentification et contrats typés partagés",
+      "J'ai configuré le front Next.js avec Tailwind et des composants réutilisables",
+      "J'ai branché Docker et Docker Compose pour l'orchestration locale",
+      "J'ai documenté les conventions, les décisions et les scripts de démarrage",
     ],
     results:
-      "Le template est maintenant opérationnel et m'a déjà servi de base pour plusieurs projets. Le temps de setup est passé de plusieurs jours à quelques heures. La cohérence entre les packages rend les évolutions plus prévisibles et les refactorings moins risqués.",
+      "**Pour moi :** J'ai gagné un cadre de travail stable : le temps de démarrage est passé de plusieurs jours à quelques heures, les contrats circulent du front jusqu'à l'API sans traduction manuelle et les refactorings sont plus prévisibles. Il n'y avait pas de commanditaire : le projet est personnel et je suis le seul bénéficiaire direct. Le gain principal est de pouvoir consacrer le temps au produit plutôt qu'aux fondations.\n\n**Pour l'organisation / le projet :** Le socle sert de base à plusieurs projets personnels et réduit le temps consacré aux fondations au profit du produit. Les conventions documentées rendent chaque nouveau dépôt immédiatement lisible.",
     aftermath:
-      "Le projet continue d'évoluer au fil de mes besoins. J'ajoute des briques au fur et à mesure que je rencontre de nouveaux patterns récurrents. C'est devenu un terrain d'expérimentation pour tester des outils et des architectures avant de les utiliser en production.",
+      "**Immédiat :** Le socle est devenu ma base par défaut pour tout nouveau projet, avec un démarrage en quelques commandes et une structure déjà cohérente.\n\n**À distance :** Il a servi de laboratoire pour tester des outils et des architectures avant de les réutiliser ailleurs, notamment sur la plateforme de déploiement.\n\n**Aujourd'hui :** J'ajoute une brique lorsqu'un motif récurrent apparaît et je retire ce qui ne sert plus ; le socle reste vivant plutôt que figé.",
     critique:
-      "La base reste encore trop implicite : il faudrait mieux documenter les choix d'architecture et les patterns à suivre. Certains packages pourraient aussi être extraits en véritables librairies npm internes. Le principal risque est de trop complexifier la base au fil des ajouts.",
+      "**Limites :** La base reste encore trop implicite : les décisions d'architecture mériteraient d'être documentées plus systématiquement et certains packages gagneraient à devenir de véritables librairies internes. Ma faiblesse assumée est d'avoir longtemps privilégié l'ajout de briques à la suppression de celles qui ne servaient plus.\n\n**Mon apport :** J'ai transformé une accumulation de choix personnels en une fondation cohérente, utilisable dès le premier commit.\n\n**Enseignement :** Un socle doit être jugé à la vitesse à laquelle il permet de livrer, pas au nombre de briques qu'il contient.",
     relatedSkillIds: [
       "typescript-javascript",
-      "dx-improvement",
-      "reusable-tooling",
       "api-integration-development",
-      "automation-scripting",
-      "database-management",
+      "nest-development",
+      "dx-improvement",
+      "docker-compose",
+      "curiosity-learning",
+      "adaptability-flexibility",
     ],
     cover: "/project-covers/template-monorepo.svg",
   },
   {
     id: "angularjs-angular18-migration",
-    name: "Migration AngularJS vers Angular 18",
-    shortDescription: "Reprise d'un gros monolithe vers une base Angular plus moderne.",
+    name: "Passerelle",
+    shortDescription:
+      "Reprise progressive d'une grosse application legacy vers une base Angular plus moderne.",
     presentation:
-      "Ce projet de migration concerne une application métier Affluences écrite en AngularJS, devenue difficile à maintenir et à faire évoluer. Plutôt qu'une réécriture complète, j'ai opté pour une approche progressive : construire un BFF NestJS pour centraliser la logique serveur, migrer zone par zone vers Angular 18, et maintenir les deux mondes cohabitants pendant la transition. L'objectif était de moderniser sans casser le produit existant.",
+      "Ce projet concerne la modernisation d'une application métier écrite en AngularJS, devenue difficile à maintenir et à faire évoluer. Plutôt qu'une réécriture complète, j'ai participé à une approche progressive : construire un BFF NestJS pour centraliser la logique serveur, migrer zone par zone vers Angular 18, et maintenir les deux mondes cohabitants pendant la transition.",
     objectives:
-      "Sortir d'une base AngularJS vieillissante tout en garantissant la continuité du service. Il fallait permettre à l'équipe de continuer à livrer des features pendant la migration, tout en posant les fondations d'une architecture plus maintenable sur le long terme.",
+      "L'objectif était de sortir d'une base AngularJS vieillissante tout en garantissant la continuité du service. Le contexte était celui d'un produit utilisé au quotidien par des équipes métier, avec des fonctionnalités à continuer de livrer pendant la migration. L'enjeu consistait à moderniser sans casser, en gardant le produit utilisable à chaque étape.",
+    risks:
+      "Le risque principal était double : casser des usages existants pendant la cohabitation des deux frameworks, et immobiliser l'équipe dans une migration sans fin. J'ai contribué à réduire ce risque en avançant par zones prioritaires et en stabilisant les échanges via un BFF.",
+    actors:
+      "J'ai travaillé au sein de l'équipe produit, en lien avec les développeurs front et back, les personnes en charge des tests et les utilisateurs métier qui validaient les écrans. La migration a demandé des arbitrages réguliers entre l'équipe technique et les besoins du produit.",
     steps: [
-      "Analyse de l'existant et identification des zones prioritaires",
-      "Construction du BFF NestJS pour centraliser les appels API",
-      "Mise en place d'Angular 18 en parallèle d'AngularJS",
-      "Migration progressive des composants et services",
-      "Refonte de l'authentification et harmonisation des règles de code",
+      "J'ai analysé l'existant et identifié les zones prioritaires",
+      "J'ai construit le BFF NestJS pour centraliser les appels API",
+      "J'ai mis en place Angular 18 en parallèle d'AngularJS",
+      "J'ai migré progressivement les composants et services",
+      "J'ai refondu l'authentification et harmonisé les règles de code",
     ],
     results:
-      "La migration a permis de sortir d'AngularJS sans arrêt de production. Le code est maintenant plus cohérent, mieux typé et plus simple à faire évoluer. L'équipe a gagné en confiance pour toucher des zones auparavant considérées comme 'critiques'.",
+      "**Pour moi :** J'ai appris à conduire une migration progressive de bout en bout : analyse de l'existant, BFF, cohabitation de deux versions du framework et arbitrages réguliers. J'ai gagné en confiance sur les bases legacy et sur la conduite du changement technique.\n\n**Pour l'organisation / le projet :** Le produit a continué à livrer des fonctionnalités pendant la transition, sans arrêt de production. Le code est plus cohérent, mieux typé et plus simple à faire évoluer, et l'équipe a gagné en confiance pour toucher des zones auparavant considérées comme critiques.",
     aftermath:
-      "Ce chantier a posé des réflexes de migration progressive et de clean code dans l'équipe. Il a aussi démontré qu'on peut moderniser une base legacy sans tout casser, à condition d'avancer par petits pas et de garder une vision claire.",
+      "**Immédiat :** La migration a permis de sortir d'AngularJS sans arrêt de production et d'installer un BFF comme point d'entrée serveur unique.\n\n**À distance :** Ce chantier a installé des réflexes de migration progressive et de code plus propre dans l'équipe.\n\n**Aujourd'hui :** Les zones migrées servent de référence pour les évolutions suivantes, et la cohabitation des deux frameworks n'est plus vécue comme une fatalité.",
     critique:
-      "Une migration de cette taille demande beaucoup de patience et accepte des compromis temporaires. Certaines zones de transition auraient pu être simplifiées plus tôt. La cohabitation AngularJS/Angular a duré plus longtemps que prévu.",
+      "**Limites :** Une migration de cette taille demande de la patience et accepte des compromis temporaires. Certaines zones de transition auraient pu être simplifiées plus tôt et la cohabitation a duré plus longtemps que prévu. Ma faiblesse assumée est d'avoir accepté trop longtemps ces zones par souci de ne pas ralentir la livraison.\n\n**Mon apport :** J'ai proposé une trajectoire réaliste plutôt qu'une réécriture risquée, et j'ai tenu la continuité du produit pendant la transition.\n\n**Enseignement :** La valeur d'une migration se mesure à la continuité du produit, pas à la pureté de la cible.",
     relatedSkillIds: [
       "typescript-javascript",
       "api-integration-development",
-      "adaptability-flexibility",
+      "angular-development",
+      "nest-development",
+      "curiosity-learning",
       "problem-solving",
+      "adaptability-flexibility",
       "communication-listening",
     ],
     cover: "/project-covers/angularjs-angular18-migration.svg",
   },
   {
     id: "admin-analysis-page",
-    name: "Page d'analyse Affluences",
-    shortDescription: "Refonte d'une page d'analyse pour comparer des périodes de fréquentation.",
+    name: "Prisme",
+    shortDescription:
+      "Refonte d'une page d'analyse pour comparer des périodes de fréquentation sans surcharger l'interface.",
     presentation:
-      "Cette page d'administration permet aux équipes métier de visualiser et comparer des données d'affluence entre différentes périodes. L'ancienne version était dense, peu lisible et rendait les comparaisons laborieuses. J'ai repensé l'interface pour hiérarchiser l'information, simplifier les comparaisons et rendre les tendances immédiatement lisibles, tout en conservant l'ensemble des données exploitables.",
+      "Cette page d'administration permet aux équipes métier de visualiser et de comparer des données d'affluence entre différentes périodes. L'ancienne version était dense, peu lisible et rendait les comparaisons laborieuses. J'ai repensé l'interface pour hiérarchiser l'information, simplifier les comparaisons et rendre les tendances immédiatement lisibles, tout en conservant l'ensemble des données exploitables.",
     objectives:
-      "Rendre l'analyse plus moderne, plus lisible et plus utile pour les équipes métier. L'enjeu était de transformer des données brutes en information exploitable sans surcharger l'interface ni perdre en précision.",
+      "L'objectif était de rendre l'analyse plus moderne, plus lisible et plus utile pour les équipes métier. Le contexte était celui d'un outil utilisé régulièrement, avec des utilisateurs qui connaissaient les données mais perdaient du temps à les comparer. L'enjeu consistait à transformer des données brutes en information exploitable sans perdre en précision.",
+    risks:
+      "Le risque était de sacrifier de l'information utile au nom de la lisibilité, ou d'imposer une nouvelle organisation sans comprendre les habitudes des utilisateurs. J'ai limité ce risque en partant de leurs retours et en conservant les données détaillées derrière une hiérarchie plus claire.",
+    actors:
+      "J'ai travaillé avec les équipes métier qui utilisaient la page, les développeurs en charge de l'administration et les personnes qui maintenaient les API de données. Les retours utilisateurs ont servi de fil conducteur pour arbitrer entre densité et clarté.",
     steps: [
-      "Audit de l'existant et collecte des retours utilisateurs",
-      "Refonte de la hiérarchie visuelle et des composants",
-      "Mise en place de la comparaison entre périodes",
-      "Optimisation des performances et des requêtes API",
-      "Tests utilisateurs et ajustements UX",
+      "J'ai audité l'existant et collecté les retours utilisateurs",
+      "J'ai refondu la hiérarchie visuelle et les composants",
+      "J'ai mis en place la comparaison entre périodes",
+      "J'ai optimisé les performances et les requêtes API",
+      "J'ai testé avec les utilisateurs et ajusté l'UX",
     ],
     results:
-      "La page est maintenant utilisée quotidiennement par les équipes métier. Les comparaisons de périodes se font en quelques clics et les tendances sont immédiatement visibles. Les retours utilisateurs sont très positifs sur la lisibilité.",
+      "**Pour moi :** J'ai appris à traduire un besoin métier en hiérarchie visuelle et à arbitrer entre densité et lisibilité sans perdre l'information utile.\n\n**Pour l'organisation / le projet :** La page est utilisée quotidiennement par les équipes métier. Les comparaisons de périodes se font en quelques clics et les tendances sont immédiatement visibles, avec des retours positifs sur la lisibilité.",
     aftermath:
-      "Cette refonte a ouvert la voie à d'autres améliorations de l'admin. Elle a aussi démontré l'importance de co-concevoir avec les utilisateurs finaux plutôt que de deviner leurs besoins.",
+      "**Immédiat :** La page a remplacé une interface dense par une hiérarchie plus claire, et les comparaisons de périodes sont devenues une opération courante.\n\n**À distance :** Cette refonte a ouvert la voie à d'autres améliorations de l'administration et à une meilleure prise en compte des retours utilisateurs.\n\n**Aujourd'hui :** Elle reste une référence pour concevoir des écrans d'analyse sans sacrifier la précision des données.",
     critique:
-      "Une page d'analyse doit rester sobre et aller à l'essentiel. J'aurais pu pousser plus loin l'accessibilité et les raccourcis clavier pour les utilisateurs power users.",
+      "**Limites :** Une page d'analyse doit rester sobre et aller à l'essentiel. J'aurais pu pousser plus loin l'accessibilité et les raccourcis clavier pour les utilisateurs avancés ; ma faiblesse assumée est d'avoir sous-estimé ces besoins au profit de la lisibilité visuelle.\n\n**Mon apport :** J'ai relié une contrainte métier à une structure d'interface claire, en partant des usages réels.\n\n**Enseignement :** La lisibilité n'est pas une fin en soi, elle doit servir une décision.",
     relatedSkillIds: [
+      "typescript-javascript",
       "api-integration-development",
-      "database-management",
-      "communication-listening",
+      "angular-development",
       "problem-solving",
-      "dx-improvement",
+      "communication-listening",
     ],
     cover: "/project-covers/admin-analysis-page.png",
   },
   {
     id: "admin-continuous-refactor",
-    name: "Refactoring continu Affluences",
-    shortDescription: "Modernisation progressive d'une base de code déjà existante.",
+    name: "Le ménage en marchant",
+    shortDescription:
+      "Modernisation progressive d'une base de code existante, sans bloquer la livraison.",
     presentation:
-      "Ce n'est pas un projet avec une fin nette, mais une pratique continue : chaque fois que je touche une zone de code, j'essaie de la laisser plus propre qu'avant. Sur l'administration Affluences, cela se traduit par des modernisations progressives, des migrations vers les signaux Angular, un alignement ESLint et un nettoyage au fil des features. L'idée est d'améliorer la base sans bloquer le delivery.",
+      "Ce n'est pas un projet avec une fin nette, mais une pratique continue : chaque fois que je touche une zone de code, j'essaie de la laisser plus propre qu'avant. Sur une administration existante, cela se traduit par des modernisations progressives, des migrations vers les signaux Angular, un alignement des règles de lint et un nettoyage au fil des fonctionnalités.",
     objectives:
-      "Garder une base ancienne compatible avec les nouvelles pratiques sans accumuler de dette technique. Il s'agit de trouver un équilibre entre livrer des features et maintenir la qualité du code sur le long terme.",
+      "L'objectif était de garder une base ancienne compatible avec les nouvelles pratiques sans accumuler de dette technique. Le contexte était celui d'un produit vivant, avec des livraisons régulières et une équipe qui ne pouvait pas suspendre son activité pour un grand chantier. L'enjeu consistait à trouver un équilibre entre livrer et maintenir la qualité.",
+    risks:
+      "Le risque était de transformer chaque intervention en refactoring incontrôlé, avec un effet inverse sur la livraison. J'ai limité ce risque en ciblant les zones réellement touchées et en acceptant qu'une base vivante ne soit jamais parfaite.",
+    actors:
+      "Le travail se fait avec l'équipe de développement, les relecteurs de code et les personnes qui testent les fonctionnalités. Concrètement, chaque refactoring passe par une revue où je défends le périmètre du changement, et les testeurs signalent les zones où la simplification a modifié un comportement. Les échanges portent autant sur les conventions que sur les priorités techniques.",
     steps: [
-      "Identification des zones prioritaires à chaque intervention",
-      "Migration progressive vers les signaux Angular",
-      "Alignement des règles ESLint et Prettier",
-      "Nettoyage et simplification au fil des modifications",
-      "Documentation des patterns et conventions",
+      "J'ai identifié les zones prioritaires à chaque intervention",
+      "J'ai migré progressivement vers les signaux Angular",
+      "J'ai aligné les deux outils de qualité, ESLint et Prettier",
+      "J'ai nettoyé et simplifié au fil des modifications",
+      "J'ai documenté les patterns et les conventions",
     ],
     results:
-      "Le code est plus lisible, plus cohérent et plus simple à maintenir. Les nouvelles features s'intègrent plus naturellement et les bugs liés à la dette technique ont diminué.",
+      "**Pour moi :** J'ai appris à améliorer une base vivante sans suspendre la livraison, en ciblant les zones réellement touchées plutôt qu'en lançant un grand chantier.\n\n**Pour l'organisation / le projet :** Le code est plus lisible, plus cohérent et plus simple à maintenir. Les nouvelles fonctionnalités s'intègrent plus naturellement et les bugs liés à la dette technique ont diminué.",
     aftermath:
-      "Le refactoring continu demande de la discipline et une vision long terme. C'est devenu un réflexe d'équipe : on n'accepte plus d'ajouter du code 'sale' sous prétexte que la zone est déjà moche.",
+      "**Immédiat :** Les zones modifiées sont sorties plus propres et les nouvelles fonctionnalités s'y sont intégrées sans rouvrir les mêmes questions.\n\n**À distance :** Le refactoring continu est devenu un réflexe d'équipe : on n'accepte plus d'ajouter du code sale sous prétexte que la zone est déjà dégradée.\n\n**Aujourd'hui :** La qualité se construit dans les petites décisions quotidiennes, avec des conventions documentées plutôt qu'un grand chantier ponctuel.",
     critique:
-      "Si on relâche l'effort, la dette revient vite. Il faut aussi savoir accepter qu'une base vivante ne sera jamais parfaite et éviter le perfectionnisme qui bloque le delivery.",
+      "**Limites :** Si l'effort se relâche, la dette revient vite, et il faut accepter qu'une base vivante ne sera jamais parfaite. Ma faiblesse assumée est de vouloir nettoyer une zone au-delà du périmètre de la tâche, ce qui gonfle la revue et ralentit la livraison.\n\n**Mon apport :** J'ai installé une amélioration continue réaliste plutôt qu'un grand chantier ponctuel, en défendant un périmètre de changement à chaque revue.\n\n**Enseignement :** La qualité d'une base se construit dans les petites décisions quotidiennes.",
     relatedSkillIds: [
-      "dx-improvement",
       "typescript-javascript",
-      "adaptability-flexibility",
+      "api-integration-development",
+      "angular-development",
+      "dx-improvement",
       "problem-solving",
-      "reusable-tooling",
+      "adaptability-flexibility",
+      "communication-listening",
     ],
     cover: "/project-covers/admin-continuous-refactor.svg",
   },
   {
     id: "self-hosted-deployment-platform",
-    name: "Plateforme de déploiement self-hosted",
+    name: "Amarrage",
     shortDescription:
-      "Une PaaS maison pour déployer mes projets sur mes propres serveurs : multi-nœuds, multi-sources Git, avec pipeline de build et observabilité intégrés.",
+      "Une PaaS maison pour déployer mes projets sur mes propres serveurs : multi-nœuds, sources Git et observabilité.",
     presentation:
-      "Mon plus gros projet personnel : une plateforme de déploiement auto-hébergée, dans l'esprit d'un mini Heroku/Vercel, qui me permet de déployer mes projets depuis mes dépôts Git sur ma propre flotte de serveurs. C'est un monorepo complet orchestré par Bun et Turborepo : une API NestJS qui porte toute la logique métier, un front Next.js (App Router, React 19), une app de documentation Fumadocs qui sert de source de vérité, et un load-balancer dédié pour les cas avancés. Les contrats API sont définis une seule fois en oRPC dans un package partagé : le front consomme des hooks typés de bout en bout et l'API expose un OpenAPI généré. L'architecture cible repose sur Docker Swarm (managers/workers), Traefik comme ingress, PostgreSQL comme source de vérité partagée, et un « mesh » maison qui coordonne les nœuds API entre eux par flux SSE.",
+      "Mon plus gros projet personnel : une plateforme de déploiement auto-hébergée, dans l'esprit d'un mini Heroku ou Vercel, qui me permet de déployer mes projets depuis mes dépôts Git sur ma propre flotte de serveurs. C'est un monorepo orchestré par Bun et Turborepo : une API NestJS qui porte la logique métier, un front Next.js, une documentation Fumadocs qui sert de source de vérité et un load-balancer dédié. Les contrats API sont définis une seule fois en oRPC dans un package partagé, et l'architecture cible repose sur Docker Swarm, Traefik et PostgreSQL.",
     objectives:
-      "Déployer et opérer mes projets sans dépendre d'un service externe, et apprendre l'infra « pour de vrai » : orchestration multi-serveurs, reverse proxy, sécurité des déploiements, migrations coordonnées entre nœuds. Le projet me sert aussi de laboratoire pour des patterns que je réutilise ailleurs : contrats typés partagés, validation Zod systématique aux frontières, modules strictement découplés.",
+      "L'objectif est de déployer et d'opérer mes projets sans dépendre d'un service externe, tout en apprenant l'infrastructure pour de vrai : orchestration multi-serveurs, reverse proxy, sécurité des déploiements et migrations coordonnées. Le contexte est celui d'un projet personnel ambitieux, qui me sert aussi de laboratoire pour des patterns réutilisables. L'enjeu est de livrer un chemin fonctionnel de bout en bout sans me perdre dans une architecture théorique.",
+    risks:
+      "Le périmètre possible est quasi infini : registre d'images, CI/CD complet, fédération de flottes. Le vrai risque est de construire une plateforme impressionnante mais inutilisable. Je tiens la ligne en priorisant un déploiement fonctionnel de bout en bout avant d'élargir.",
+    actors:
+      "Le projet est développé en autonomie, sans commanditaire : je suis le seul développeur et le premier utilisateur. Les interactions se font avec les mainteneurs des outils open-source (Docker, Traefik, NestJS, oRPC, Bun) via leur documentation et leurs retours d'incidents, et avec mes propres projets, qui servent de premiers clients et imposent des contraintes réelles. Chaque déploiement raté devient un cas de test à corriger.",
     steps: [
-      "Architecture cible posée et documentée : Swarm manager/worker, Traefik en ingress, PostgreSQL global + SQLite local par nœud",
-      "Socle monorepo Bun + Turborepo avec packages partagés : contrats oRPC, configs ESLint/Prettier/TypeScript, UI, utilitaires et type-guards",
-      "API NestJS modulaire : auth Better Auth, organisations multi-tenant avec rôles et permissions RBAC",
-      "Séquence de démarrage progressive : setup wizard, initialisation du mesh, base globale, puis ouverture du trafic métier",
-      "Coordination multi-nœuds : protocole d'enregistrement par phases avec codes d'exit explicites, suivi des versions de schéma et garde de compatibilité au redémarrage",
-      "Pipeline de déploiement : machine à états builder/runner, sources Git multiples (GitHub, GitLab, Gitea/Forgejo, Bitbucket, git auto-hébergé)",
-      "Intégrations plateforme : routage Traefik généré par l'API, gestion des domaines, environnements de preview avec politique de nommage et de nettoyage",
-      "Panneau Docker complet depuis l'interface : conteneurs, images, volumes, réseaux et stacks Compose",
-      "Observabilité : métriques hôte, conteneur et service agrégées par projet, avec vue cluster et alerting",
+      "J'ai documenté l'architecture cible : Swarm manager/worker, Traefik en ingress, PostgreSQL global et SQLite local par nœud",
+      "J'ai posé le socle monorepo Bun + Turborepo avec les packages partagés : contrats oRPC, configurations, UI et utilitaires",
+      "J'ai construit l'API NestJS modulaire : authentification, organisations multi-tenant et permissions RBAC",
+      "J'ai écrit la séquence de démarrage progressive : assistant de configuration, initialisation du mesh, base globale, puis trafic métier",
+      "J'ai coordonné les nœuds : enregistrement par phases, codes d'exit explicites et suivi des versions de schéma",
+      "J'ai mis en place le pipeline de déploiement : machine à états builder/runner et sources Git multiples",
+      "J'ai intégré le routage Traefik généré par l'API, les domaines et les environnements de prévisualisation",
+      "J'ai ajouté un panneau Docker complet depuis l'interface : conteneurs, images, volumes, réseaux et stacks Compose",
+      "J'ai agrégé les métriques hôte, conteneur et service par projet, avec une vue cluster",
     ],
     results:
-      "La fondation est solide et cohérente : les contrats typés circulent du front jusqu'à la base sans rupture, l'API démarre selon un protocole d'initialisation explicite plutôt qu'un enchaînement implicite de variables d'environnement, et le pipeline de build/déploiement s'exécute derrière une machine à états observable. La documentation vit dans le monorepo même, ce qui force à écrire les décisions d'architecture avant de les coder.",
+      "**Pour moi :** J'ai construit une vision complète d'une plateforme : contrats typés, protocole d'initialisation, pipeline de build et coordination de plusieurs nœuds. C'est le projet qui m'a le plus fait progresser hors du cadre professionnel. Il n'y avait pas de commanditaire : le projet est personnel et sert d'abord à mes propres déploiements.\n\n**Pour l'organisation / le projet :** La fondation est solide et cohérente : les contrats typés circulent du front jusqu'à la base sans rupture, l'API démarre selon un protocole d'initialisation explicite et le pipeline de build/déploiement s'exécute derrière une machine à états observable. La documentation vit dans le monorepo, ce qui force à écrire les décisions d'architecture avant de les coder.",
     aftermath:
-      "C'est le projet qui m'a fait le plus progresser hors du cadre professionnel : systèmes distribués, protocoles de cohérence entre nœuds, orchestration Docker, sécurité des déploiements. C'est aussi devenu ma réserve de patterns réutilisables : contrats oRPC partagés, validation Zod aux frontières, découplage strict entre modules, documentation comme prérequis du code.",
+      "**Immédiat :** La plateforme a fourni un chemin de déploiement fonctionnel de bout en bout, avec documentation et protocole d'initialisation explicite.\n\n**À distance :** Elle est devenue ma réserve de patterns réutilisables : contrats partagés, validation aux frontières, découplage strict et documentation comme prérequis.\n\n**Aujourd'hui :** Les trois briques d'infrastructure — Docker Swarm, Traefik et PostgreSQL — servent de base aux projets suivants, et chaque déploiement nourrit les suivants.",
     critique:
-      "Le périmètre possible est quasi infini (registre d'images, CI/CD complet, fédération de flottes...) et le vrai risque est de passer plus de temps à architecturer qu'à livrer. Je tiens la ligne en priorisant un chemin de déploiement fonctionnel de bout en bout avant d'élargir, sans relâcher la discipline de qualité posée dès le départ.",
+      "**Limites :** Le risque permanent est de confondre architecture et livraison, et certaines fonctionnalités restent plus documentées qu'utilisées. Ma faiblesse assumée est que le périmètre technique m'attire plus que la finition produit.\n\n**Mon apport :** J'ai gardé un cap produit malgré l'ampleur technique, en refusant d'élargir le périmètre avant que le chemin principal fonctionne.\n\n**Enseignement :** Un projet d'infrastructure se juge à sa capacité à rendre les autres projets plus simples.",
     relatedSkillIds: [
-      "automation-scripting",
-      "reusable-tooling",
+      "typescript-javascript",
       "api-integration-development",
-      "database-management",
-      "curiosity-learning",
       "dx-improvement",
+      "docker-compose",
+      "curiosity-learning",
+      "problem-solving",
+      "adaptability-flexibility",
+      "communication-listening",
     ],
     cover: "/project-covers/self-hosted-deployment-platform.svg",
   },
@@ -874,28 +876,43 @@ export const experiences: Experience[] = [
     kind: "entreprise",
     period: "Nov. 2024 — aujourd'hui",
     startYear: 2024,
+    endYear: 9999,
     location: "Paris Bastille",
     position: "Développeur full-stack",
     company: "Affluences",
+    companyUrl: "https://www.affluences.com/",
     companyLogo: "/logos/affluences.webp",
-    responsibility: "Alternant au sein de l'équipe produit",
+    responsibility:
+      "Développement de fonctionnalités front et back sur les outils internes d'analyse d'affluence.",
     status: "Alternant",
     missions:
-      "Développement d'applications web pour l'analyse d'affluence, intégration d'API, tests et amélioration continue.",
+      "Développement d'applications web pour l'analyse d'affluence, intégration d'API, participation aux migrations techniques et amélioration continue de l'administration.",
+    missionPoints: [
+      "Développement de fonctionnalités front et back sur les outils internes d'analyse",
+      "Intégration d'API et stabilisation des flux de données métier",
+      "Participation à la migration progressive d'une application AngularJS vers Angular 18",
+      "Refactorings ciblés, alignement des conventions et amélioration de la lisibilité du code",
+    ],
+    difficulties:
+      "La cohabitation de deux versions d'Angular et la densité des règles métier rendaient chaque évolution risquée ; il fallait comprendre l'existant avant de le modifier.",
+    learnings:
+      "J'ai appris à travailler dans une base vivante, à négocier le périmètre d'un refactoring et à relier une donnée métier à une décision d'interface.",
+    wouldDoDifferently:
+      "J'aurais documenté plus tôt les conventions de migration et les zones de transition, pour éviter de les redécouvrir à chaque intervention.",
     vision:
-      "Construire des outils utiles aux équipes et aux clients, avec une attention forte portée à la lisibilité.",
+      "Je vois Affluences comme un produit qui transforme une donnée brute en décision utile pour les équipes et les lieux accueillant du public. Cette vision m'a poussé à privilégier la lisibilité et l'utilité réelle des écrans plutôt que la démonstration technique.",
     relatedSkillIds: [
       "typescript-javascript",
       "api-integration-development",
+      "angular-development",
       "dx-improvement",
       "problem-solving",
       "communication-listening",
-      "database-management",
     ],
     relatedProjectIds: [
       "admin-analysis-page",
       "admin-continuous-refactor",
-      "self-hosted-deployment-platform",
+      "angularjs-angular18-migration",
     ],
   },
   {
@@ -903,99 +920,172 @@ export const experiences: Experience[] = [
     kind: "entreprise",
     period: "2022 — 2023",
     startYear: 2022,
+    endYear: 2023,
     location: "Paris",
     position: "Développeur full-stack",
-    company: "Sitel Group",
+    company: "Sitel Group (aujourd'hui Foundever)",
+    companyUrl: "https://www.foundever.com/",
     companyLogo: "/logos/foundever.jpeg",
-    responsibility: "Intégration d'API et contribution produit",
+    responsibility:
+      "Intégration d'API et contribution produit sur une plateforme de gestion des canaux de communication.",
+    status: "Alternant",
     missions:
-      "Intégration d'API Facebook, Twitter et Twilio, développement, tests et collaboration.",
+      "Intégration d'API Facebook, Twitter et Twilio, développement de fonctionnalités, tests et collaboration avec les équipes produit.",
+    missionPoints: [
+      "Connexion de plusieurs canaux de communication à une même interface",
+      "Développement et correction de fonctionnalités full-stack",
+      "Participation aux tests et aux échanges avec les équipes métier",
+    ],
+    difficulties:
+      "Chaque fournisseur avait ses limites, ses formats et ses modes d'authentification, avec peu de marge d'erreur sur les messages envoyés.",
+    learnings:
+      "J'ai appris à traiter une intégration comme un contrat : valider les entrées, gérer les absences et documenter les erreurs.",
+    wouldDoDifferently:
+      "J'aurais isolé plus tôt chaque canal derrière une interface commune, au lieu de laisser les spécificités se diffuser dans le produit.",
+    vision:
+      "Sitel Group m'a montré l'importance d'un produit qui agrège des canaux hétérogènes sans perdre l'utilisateur. J'y ai appris à traiter les intégrations comme des contrats à part entière, avec leurs limites et leurs erreurs.",
     relatedSkillIds: [
       "api-integration-development",
+      "typescript-javascript",
       "communication-listening",
       "adaptability-flexibility",
       "curiosity-learning",
-      "problem-solving",
     ],
-    relatedProjectIds: ["angularjs-angular18-migration"],
+    relatedProjectIds: [],
   },
   {
     id: "exp-vas-stage",
     kind: "entreprise",
     period: "2021",
     startYear: 2021,
+    endYear: 2021,
     location: "Cergy",
     position: "Développeur full-stack (stage)",
     company: "VAS",
     companyLogo: "/logos/vas.svg",
-    responsibility: "Stage orienté produit et intégration",
-    missions: "Projet SaaS, API REST, bases Python et gestion de projet.",
+    responsibility: "Participation à un projet SaaS, de l'API REST aux échanges avec l'équipe.",
+    status: "Stagiaire",
+    missions:
+      "Participation à un projet SaaS : API REST, bases Python et découverte de la gestion de projet.",
+    missionPoints: [
+      "Découverte d'un cycle produit complet, de la demande à la livraison",
+      "Premiers travaux sur une API REST et une base Python",
+      "Apprentissage du travail en équipe et de la reformulation des besoins",
+    ],
+    difficulties:
+      "Le périmètre du stage était large et le vocabulaire métier nouveau ; il fallait poser des questions sans ralentir l'équipe.",
+    learnings:
+      "J'ai découvert un cycle produit complet et compris que la clarté du besoin détermine une grande partie du résultat.",
+    wouldDoDifferently:
+      "J'aurais pris des notes structurées dès le début pour reformuler les besoins avec plus de précision.",
+    vision:
+      "Ce stage m'a fait comprendre qu'un projet ne se résume pas au code : la clarté du besoin et la qualité des échanges déterminent une grande partie du résultat.",
     relatedSkillIds: [
       "api-integration-development",
       "problem-solving",
       "curiosity-learning",
       "communication-listening",
     ],
-    relatedProjectIds: ["template-monorepo"],
+    relatedProjectIds: [],
   },
   {
     id: "exp-sitel-tech",
     kind: "entreprise",
     period: "2020",
     startYear: 2020,
+    endYear: 2020,
     location: "Paris",
     position: "Technicien informatique",
-    company: "Sitel Group",
+    company: "Sitel Group (aujourd'hui Foundever)",
+    companyUrl: "https://www.foundever.com/",
     companyLogo: "/logos/foundever.jpeg",
-    responsibility: "Support et formation aux outils",
-    missions: "Formation aux outils et aux processus, support informatique et diagnostic.",
+    responsibility: "Support informatique et formation des utilisateurs aux outils internes.",
+    status: "Alternant",
+    missions:
+      "Formation aux outils et aux processus, support informatique et diagnostic des incidents du quotidien.",
+    missionPoints: [
+      "Accompagnement des utilisateurs dans la prise en main des outils",
+      "Diagnostic et résolution d'incidents matériels et logiciels",
+      "Vulgarisation des procédures auprès de publics non techniques",
+    ],
+    difficulties:
+      "Les incidents étaient variés et les utilisateurs parfois pressés ; il fallait diagnostiquer vite sans jargon.",
+    learnings:
+      "J'ai appris à écouter avant de corriger et à expliquer simplement, des réflexes que j'applique encore en conception d'interface.",
+    wouldDoDifferently:
+      "J'aurais capitalisé les incidents récurrents dans une base de connaissances partagée, plutôt que de les traiter un par un.",
+    vision:
+      "Le support m'a appris à écouter avant de corriger et à expliquer simplement. C'est une expérience qui a durablement orienté ma manière de concevoir des interfaces compréhensibles.",
     relatedSkillIds: [
       "communication-listening",
       "adaptability-flexibility",
       "problem-solving",
       "curiosity-learning",
     ],
-    relatedProjectIds: ["template-monorepo"],
+    relatedProjectIds: [],
   },
   {
     id: "form-iscod",
     kind: "formation",
     period: "2024 — 2026",
     startYear: 2024,
+    endYear: 2026,
     diploma: "Master Expert en Ingénierie Logicielle",
+    level: "Bac+5",
     school: "ISCOD",
     schoolUrl: "https://www.iscod.fr/",
     schoolLogo: "/logos/iscod.png",
-    pedagogy: "Alternance orientée mise en pratique, autonomie et montée en compétence continue.",
+    schoolPresentation:
+      "ISCOD est une école privée qui propose des formations en alternance, avec un rythme qui articule cours et missions en entreprise.",
+    pedagogy:
+      "Formation en alternance orientée mise en pratique, autonomie et montée en compétences continue. L'école privilégie les projets concrets et l'articulation entre les cours et les missions en entreprise.",
   },
   {
     id: "form-licence",
     kind: "formation",
     period: "2022 — 2023",
     startYear: 2022,
-    diploma: "Licence Informatique – option web",
+    endYear: 2023,
+    diploma: "Licence Informatique — option Web",
+    level: "Bac+3",
     school: "Lycée Saint Vincent — Senlis",
+    schoolUrl: "https://www.lycee-stvincent.fr/",
     schoolLogo: "/logos/lycee-saint-vincent.png",
-    pedagogy: "Formation qui m'a permis d'affiner mes bases web.",
+    schoolPresentation:
+      "Le lycée Saint Vincent — Senlis est un établissement privé qui propose des formations générales, technologiques et supérieures.",
+    pedagogy:
+      "Formation qui m'a permis d'affiner mes bases web et de relier la théorie informatique à des réalisations concrètes.",
   },
   {
     id: "form-bts",
     kind: "formation",
     period: "2020 — 2022",
     startYear: 2020,
+    endYear: 2022,
     diploma: "BTS SIO",
+    level: "Bac+2",
     school: "Lycée Saint Vincent — Senlis",
+    schoolUrl: "https://www.lycee-stvincent.fr/",
     schoolLogo: "/logos/lycee-saint-vincent.png",
-    pedagogy: "Base technique solide et premières habitudes de travail en informatique.",
+    schoolPresentation:
+      "Le lycée Saint Vincent — Senlis est un établissement privé qui propose des formations générales, technologiques et supérieures.",
+    pedagogy:
+      "Base technique solide et premières habitudes de travail en informatique : algorithmique, réseaux, développement et gestion de projet.",
   },
   {
     id: "form-bac",
     kind: "formation",
     period: "2017 — 2020",
     startYear: 2017,
-    diploma: "BAC STI2D",
+    endYear: 2020,
+    diploma: "Bac STI2D",
+    level: "Bac",
     school: "Lycée Jean Monnet — Crépy-en-Valois",
+    schoolUrl: "https://lgt-jean-monnet-crepy-en-valois.60.ac-amiens.fr/",
     schoolLogo: "/logos/lycee-jean-monnet.jpg",
-    pedagogy: "Une formation qui m'a donné le goût des systèmes techniques.",
+    schoolPresentation:
+      "Le lycée Jean Monnet — Crépy-en-Valois est un lycée public qui propose des formations générales et technologiques, dont la filière STI2D.",
+    pedagogy:
+      "Une formation qui m'a donné le goût des systèmes techniques et de la compréhension du fonctionnement des objets et des infrastructures.",
   },
 ];

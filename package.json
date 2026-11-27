@@ -1,6 +1,7 @@
 {
-  "name": "tanstack_start_ts",
+  "name": "portfolio-mathis-sebille",
   "private": true,
+  "homepage": "https://portfolio.sebille.net",
   "sideEffects": false,
   "type": "module",
   "scripts": {

@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { skills, projects, type Skill } from "@/data/portfolio";
+import { skills, projects, type Project } from "@/data/portfolio";
 
 export const Route = createFileRoute("/skills/$skillId")({
   loader: ({ params }) => {
@@ -8,17 +8,20 @@ export const Route = createFileRoute("/skills/$skillId")({
     if (!skill) throw notFound();
     return { skill };
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      { title: `${loaderData?.skill.name ?? "Compétence"} — Mathis Sebille` },
-      { name: "description", content: loaderData?.skill.shortDescription ?? "" },
-      {
-        property: "og:title",
-        content: `${loaderData?.skill.name ?? "Compétence"} — Mathis Sebille`,
-      },
-      { property: "og:description", content: loaderData?.skill.shortDescription ?? "" },
-    ],
-  }),
+  head: ({ loaderData }) => {
+    const name = loaderData?.skill.name ?? "Compétence";
+    const description = loaderData
+      ? `${loaderData.skill.name} — ${loaderData.skill.shortDescription}`
+      : "";
+    return {
+      meta: [
+        { title: `${name} — Mathis Sebille` },
+        { name: "description", content: description },
+        { property: "og:title", content: `${name} — Mathis Sebille` },
+        { property: "og:description", content: description },
+      ],
+    };
+  },
   component: SkillDetail,
   notFoundComponent: () => (
     <div className="mx-auto max-w-3xl px-6 py-20 text-center">
@@ -31,9 +34,14 @@ export const Route = createFileRoute("/skills/$skillId")({
 });
 
 function SkillDetail() {
-  const { skill } = Route.useLoaderData() as { skill: Skill };
-  const related = projects.filter((p) => skill.relatedProjectIds.includes(p.id));
-  const otherSkills = skills.filter((s) => s.id !== skill.id);
+  const { skill } = Route.useLoaderData();
+  const rank =
+    [...skills].sort((a, b) => b.level - a.level).findIndex((s) => s.id === skill.id) + 1;
+  const related = skill.relatedProjectIds
+    .map((id) => projects.find((p) => p.id === id))
+    .filter((p): p is Project => p !== undefined);
+  const mainProjects = related.slice(0, 3);
+  const otherProjects = related.slice(3);
 
   return (
     <article className="mx-auto max-w-3xl px-6 py-20">
@@ -44,33 +52,46 @@ function SkillDetail() {
         <ArrowLeft className="h-4 w-4" /> Toutes les compétences
       </Link>
 
-      <p className="text-xs uppercase tracking-[0.2em] text-teal-soft mb-3">
-        {skill.category === "technique" ? "Compétence technique" : "Compétence humaine"} · niveau{" "}
-        {skill.level}
+      <p className="text-xs uppercase tracking-[0.2em] text-teal-soft mb-2">
+        {skill.category === "technique" ? "Compétence technique" : "Compétence humaine"}
+      </p>
+      <p className="text-sm text-muted-foreground mb-4">
+        Niveau {skill.level} / 100 · Rang {String(rank).padStart(2, "0")}/10
       </p>
       <h1 className="font-display text-4xl md:text-5xl font-semibold leading-tight">
         {skill.name}
       </h1>
       <p className="mt-5 text-lg text-muted-foreground">{skill.shortDescription}</p>
 
-      {/* Sous-menu vers autres compétences */}
-      <nav className="mt-8 -mx-1 overflow-x-auto scrollbar-none" aria-label="Autres compétences">
+      {/* Sous-menu vers toutes les compétences */}
+      <nav
+        className="mt-8 -mx-1 overflow-x-auto scrollbar-none"
+        aria-label="Toutes les compétences"
+      >
         <div className="flex gap-2 px-1">
-          {otherSkills.map((s) => (
-            <Link
-              key={s.id}
-              to="/skills/$skillId"
-              params={{ skillId: s.id }}
-              className="shrink-0 text-xs rounded-full border border-border/50 bg-card/40 px-3 py-1.5 hover:bg-card/70 transition text-muted-foreground hover:text-foreground"
-            >
-              {s.name}
-            </Link>
-          ))}
+          {skills.map((s) => {
+            const current = s.id === skill.id;
+            return (
+              <Link
+                key={s.id}
+                to="/skills/$skillId"
+                params={{ skillId: s.id }}
+                aria-current={current ? "page" : undefined}
+                className={
+                  current
+                    ? "shrink-0 text-xs rounded-full border border-teal/60 bg-teal/20 px-3 py-1.5 text-foreground"
+                    : "shrink-0 text-xs rounded-full border border-border/50 bg-card/40 px-3 py-1.5 hover:bg-card/70 transition text-muted-foreground hover:text-foreground"
+                }
+              >
+                {s.name}
+              </Link>
+            );
+          })}
         </div>
       </nav>
 
       <Section title="Ma définition">
-        <p>{skill.definition}</p>
+        <RichText text={skill.definition} />
       </Section>
 
       <Section title="Mes éléments de preuve">
@@ -80,14 +101,9 @@ function SkillDetail() {
             return (
               <div key={i} className="border-l-2 border-teal/40 pl-5">
                 <h3 className="font-display font-semibold text-lg text-foreground">{a.title}</h3>
-                <p className="mt-2">{a.body}</p>
-                <p className="mt-3">
-                  <strong className="text-foreground">Résultat&nbsp;:</strong> {a.result}
-                </p>
-                <p className="mt-1">
-                  <strong className="text-foreground">Ma valeur ajoutée&nbsp;:</strong>{" "}
-                  {a.valueAdded}
-                </p>
+                <RichText text={a.body} className="mt-2" />
+                <RichText text={a.result} label="Résultat" className="mt-3" />
+                <RichText text={a.valueAdded} label="Ma valeur ajoutée" className="mt-2" />
                 {linked && (
                   <Link
                     to="/projects/$projectId"
@@ -104,46 +120,39 @@ function SkillDetail() {
       </Section>
 
       <Section title="Mon autocritique">
-        <ul>
-          <li>
-            <strong className="text-foreground">Maîtrise&nbsp;:</strong>{" "}
-            {skill.selfCritique.mastery}
-          </li>
-          <li>
-            <strong className="text-foreground">Priorité dans mon profil&nbsp;:</strong>{" "}
-            {skill.selfCritique.priority}
-          </li>
+        <dl className="space-y-5">
+          <CritiqueItem label="Maîtrise" text={skill.selfCritique.mastery} />
+          <CritiqueItem label="Marge de progression" text={skill.selfCritique.margin} />
+          <CritiqueItem label="Contextualisation" text={skill.selfCritique.contextualization} />
+          <CritiqueItem label="Priorité dans mon profil" text={skill.selfCritique.priority} />
           {skill.selfCritique.acquisitionSpeed && (
-            <li>
-              <strong className="text-foreground">Vitesse d'acquisition&nbsp;:</strong>{" "}
-              {skill.selfCritique.acquisitionSpeed}
-            </li>
+            <CritiqueItem
+              label="Vitesse d'acquisition"
+              text={skill.selfCritique.acquisitionSpeed}
+            />
           )}
-          <li>
-            <strong className="text-foreground">Mon recul / conseil&nbsp;:</strong>{" "}
-            {skill.selfCritique.advice}
-          </li>
-        </ul>
+          <CritiqueItem label="Mon recul / conseil" text={skill.selfCritique.advice} />
+        </dl>
       </Section>
 
       <Section title="Mon évolution">
-        <p>
-          <strong className="text-foreground">Cap visé&nbsp;:</strong> {skill.evolution.targetLevel}
+        <RichText text={skill.evolution.targetLevel} label="Cap visé" />
+        <p className="mt-4 font-display font-semibold text-foreground">
+          Formations en cours ou à venir
         </p>
-        <p className="mt-3">
-          <strong className="text-foreground">Formations en cours ou à venir&nbsp;:</strong>
-        </p>
-        <ul>
+        <ul className="mt-2 list-disc space-y-2 pl-6">
           {skill.evolution.trainings.map((t, i) => (
-            <li key={i}>{t}</li>
+            <li key={i}>
+              <RichText text={t} />
+            </li>
           ))}
         </ul>
       </Section>
 
-      {related.length > 0 && (
-        <Section title="Réalisations rattachées">
-          <div className="grid gap-3 md:grid-cols-2 not-prose">
-            {related.map((p) => (
+      {mainProjects.length > 0 && (
+        <Section title="Principales réalisations rattachées">
+          <div className="grid gap-3 md:grid-cols-2">
+            {mainProjects.map((p) => (
               <Link
                 key={p.id}
                 to="/projects/$projectId"
@@ -161,6 +170,24 @@ function SkillDetail() {
           </div>
         </Section>
       )}
+
+      {otherProjects.length > 0 && (
+        <Section title="Autres réalisations liées">
+          <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            {otherProjects.map((p) => (
+              <li key={p.id}>
+                <Link
+                  to="/projects/$projectId"
+                  params={{ projectId: p.id }}
+                  className="inline-flex items-center gap-1 text-teal-soft hover:underline"
+                >
+                  {p.name} <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
     </article>
   );
 }
@@ -169,9 +196,59 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   return (
     <section className="mt-12">
       <h2 className="font-display text-2xl font-semibold mb-4">{title}</h2>
-      <div className="prose prose-invert max-w-none text-muted-foreground leading-relaxed [&>p]:mt-3 [&>ul]:mt-3 [&>ul]:space-y-2 [&>ul]:list-disc [&>ul]:pl-6">
-        {children}
-      </div>
+      <div className="text-muted-foreground leading-relaxed">{children}</div>
     </section>
+  );
+}
+
+function CritiqueItem({ label, text }: { label: string; text: string }) {
+  return (
+    <div>
+      <dt className="font-display font-semibold text-foreground">{label}</dt>
+      <dd className="mt-1">
+        <RichText text={text} />
+      </dd>
+    </div>
+  );
+}
+
+function RichText({
+  text,
+  label,
+  className,
+}: {
+  text: string;
+  label?: string;
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      {text.split(/\n{2,}/).map((paragraph, i) => (
+        <p key={i} className="mt-3 first:mt-0">
+          {i === 0 && label ? (
+            <>
+              <strong className="font-semibold text-foreground">{label}&nbsp;:</strong>{" "}
+            </>
+          ) : null}
+          <InlineBold text={paragraph} />
+        </p>
+      ))}
+    </div>
+  );
+}
+
+function InlineBold({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+        part.startsWith("**") && part.endsWith("**") ? (
+          <strong key={i} className="font-semibold text-foreground">
+            {part.slice(2, -2)}
+          </strong>
+        ) : (
+          part
+        ),
+      )}
+    </>
   );
 }
