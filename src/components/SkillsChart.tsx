@@ -50,7 +50,8 @@ function SkillColumn({ title, items, accent }: { title: string; items: Skill[]; 
       </p>
       <ul className="space-y-4">
         {sorted.map((s) => {
-          const width = max === min ? 100 : ((s.level - min) / (max - min)) * 100;
+          const ratio = max === min ? 1 : (s.level - min) / (max - min);
+          const width = 22 + ratio * 78;
           const rank = rankById.get(s.id) ?? 0;
           const lowest = lowestIds.has(s.id);
 

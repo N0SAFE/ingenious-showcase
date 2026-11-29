@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { experiences, projects, skills, type Project, type Skill } from "@/data/portfolio";
+import { PrevNext, TableOfContents, readingMinutes } from "@/components/ArticleTools";
 
 const SITE_URL = "https://portfolio.sebille.net";
 
@@ -44,6 +45,19 @@ function ProjectDetail() {
     .filter((s): s is Skill => Boolean(s));
   const mainSkills = relatedSkills.slice(0, 3);
   const otherSkills = relatedSkills.slice(3);
+  const index = projects.findIndex((p) => p.id === project.id);
+  const prev = projects[index - 1];
+  const next = projects[index + 1];
+  const minutes = readingMinutes(
+    project.presentation,
+    project.objectives,
+    project.risks,
+    project.actors,
+    project.results,
+    project.aftermath,
+    project.critique,
+    ...project.steps,
+  );
 
   return (
     <article className="mx-auto max-w-3xl px-6 py-20">
@@ -70,7 +84,7 @@ function ProjectDetail() {
         <span className="text-muted-foreground">
           {project.relatedSkillIds.length} compétence
           {project.relatedSkillIds.length > 1 ? "s" : ""} liée
-          {project.relatedSkillIds.length > 1 ? "s" : ""}
+          {project.relatedSkillIds.length > 1 ? "s" : ""} · {minutes} min de lecture
         </span>
         <Link
           to="/projects"
@@ -118,26 +132,40 @@ function ProjectDetail() {
         </div>
       </nav>
 
+      <TableOfContents
+        items={[
+          { id: "presentation", label: "Présentation" },
+          { id: "objectifs", label: "Objectifs et enjeux" },
+          { id: "risques", label: "Risques" },
+          { id: "etapes", label: "Étapes" },
+          { id: "acteurs", label: "Acteurs" },
+          { id: "resultats", label: "Résultats" },
+          { id: "lendemains", label: "Lendemains" },
+          { id: "critique", label: "Regard critique" },
+          ...(relatedSkills.length > 0 ? [{ id: "competences", label: "Compétences liées" }] : []),
+        ]}
+      />
+
       {project.presentation && (
-        <Section title="Présentation">
+        <Section id="presentation" title="Présentation">
           <RichText text={project.presentation} />
         </Section>
       )}
 
       {project.objectives && (
-        <Section title="Objectifs, contexte et enjeux">
+        <Section id="objectifs" title="Objectifs, contexte et enjeux">
           <RichText text={project.objectives} />
         </Section>
       )}
 
       {project.risks && (
-        <Section title="Risques">
+        <Section id="risques" title="Risques">
           <RichText text={project.risks} />
         </Section>
       )}
 
       {project.steps.length > 0 && (
-        <Section title="Étapes clés — ce que j'ai fait">
+        <Section id="etapes" title="Étapes clés — ce que j'ai fait">
           <ul className="space-y-2 list-disc pl-6">
             {project.steps.map((s, i) => (
               <li key={i}>{renderBold(s)}</li>
@@ -147,31 +175,31 @@ function ProjectDetail() {
       )}
 
       {project.actors && (
-        <Section title="Acteurs et interactions">
+        <Section id="acteurs" title="Acteurs et interactions">
           <RichText text={project.actors} />
         </Section>
       )}
 
       {project.results && (
-        <Section title="Résultats">
+        <Section id="resultats" title="Résultats">
           <RichText text={project.results} />
         </Section>
       )}
 
       {project.aftermath && (
-        <Section title="Lendemains">
+        <Section id="lendemains" title="Lendemains">
           <RichText text={project.aftermath} />
         </Section>
       )}
 
       {project.critique && (
-        <Section title="Regard critique">
+        <Section id="critique" title="Regard critique">
           <RichText text={project.critique} />
         </Section>
       )}
 
       {relatedSkills.length > 0 && (
-        <Section title="Compétences rattachées">
+        <Section id="competences" title="Compétences rattachées">
           <p className="text-xs uppercase tracking-wider text-muted-foreground">
             Compétences principales
           </p>
@@ -216,6 +244,8 @@ function ProjectDetail() {
           )}
         </Section>
       )}
+
+      <PrevNext kind="projects" prev={prev} next={next} />
     </article>
   );
 }
@@ -254,9 +284,17 @@ function renderBold(text: string) {
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({
+  id,
+  title,
+  children,
+}: {
+  id?: string;
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
-    <section className="mt-12">
+    <section id={id} className="mt-12 scroll-mt-24">
       <h2 className="font-display text-2xl font-semibold mb-4">{title}</h2>
       <div className="space-y-3 text-muted-foreground leading-relaxed">{children}</div>
     </section>

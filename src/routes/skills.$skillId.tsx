@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { skills, projects, type Project } from "@/data/portfolio";
+import { PrevNext, TableOfContents, readingMinutes } from "@/components/ArticleTools";
 
 export const Route = createFileRoute("/skills/$skillId")({
   loader: ({ params }) => {
@@ -42,6 +43,15 @@ function SkillDetail() {
     .filter((p): p is Project => p !== undefined);
   const mainProjects = related.slice(0, 3);
   const otherProjects = related.slice(3);
+  const index = skills.findIndex((s) => s.id === skill.id);
+  const prev = skills[index - 1];
+  const next = skills[index + 1];
+  const minutes = readingMinutes(
+    skill.definition,
+    ...skill.anecdotes.flatMap((a) => [a.body, a.result, a.valueAdded]),
+    ...Object.values(skill.selfCritique),
+    skill.evolution.targetLevel,
+  );
 
   return (
     <article className="mx-auto max-w-3xl px-6 py-20">
@@ -56,7 +66,8 @@ function SkillDetail() {
         {skill.category === "technique" ? "Compétence technique" : "Compétence humaine"}
       </p>
       <p className="text-sm text-muted-foreground mb-4">
-        Niveau {skill.level} / 100 · Rang {String(rank).padStart(2, "0")}/10
+        Niveau {skill.level} / 100 · Rang {String(rank).padStart(2, "0")}/10 · {minutes} min de
+        lecture
       </p>
       <h1 className="font-display text-4xl md:text-5xl font-semibold leading-tight">
         {skill.name}
@@ -90,11 +101,23 @@ function SkillDetail() {
         </div>
       </nav>
 
-      <Section title="Ma définition">
+      <TableOfContents
+        items={[
+          { id: "definition", label: "Définition" },
+          { id: "preuves", label: "Éléments de preuve" },
+          { id: "autocritique", label: "Autocritique" },
+          { id: "evolution", label: "Évolution" },
+          ...(mainProjects.length + otherProjects.length > 0
+            ? [{ id: "realisations", label: "Réalisations liées" }]
+            : []),
+        ]}
+      />
+
+      <Section id="definition" title="Ma définition">
         <RichText text={skill.definition} />
       </Section>
 
-      <Section title="Mes éléments de preuve">
+      <Section id="preuves" title="Mes éléments de preuve">
         <div className="space-y-8">
           {skill.anecdotes.map((a, i) => {
             const linked = a.projectId ? projects.find((p) => p.id === a.projectId) : null;
@@ -119,7 +142,7 @@ function SkillDetail() {
         </div>
       </Section>
 
-      <Section title="Mon autocritique">
+      <Section id="autocritique" title="Mon autocritique">
         <dl className="space-y-5">
           <CritiqueItem label="Maîtrise" text={skill.selfCritique.mastery} />
           <CritiqueItem label="Marge de progression" text={skill.selfCritique.margin} />
@@ -135,7 +158,7 @@ function SkillDetail() {
         </dl>
       </Section>
 
-      <Section title="Mon évolution">
+      <Section id="evolution" title="Mon évolution">
         <RichText text={skill.evolution.targetLevel} label="Cap visé" />
         <p className="mt-4 font-display font-semibold text-foreground">
           Formations en cours ou à venir
@@ -149,52 +172,72 @@ function SkillDetail() {
         </ul>
       </Section>
 
-      {mainProjects.length > 0 && (
-        <Section title="Principales réalisations rattachées">
-          <div className="grid gap-3 md:grid-cols-2">
-            {mainProjects.map((p) => (
-              <Link
-                key={p.id}
-                to="/projects/$projectId"
-                params={{ projectId: p.id }}
-                className="group rounded-lg border border-border/50 bg-card/40 p-4 hover:bg-card/70 transition"
-              >
-                <p className="font-display font-medium group-hover:text-teal-soft transition">
-                  {p.name}
-                </p>
-                <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
-                  {p.shortDescription}
-                </p>
-              </Link>
-            ))}
-          </div>
+      {related.length > 0 && (
+        <Section id="realisations" title="Réalisations rattachées">
+          {mainProjects.length > 0 && (
+            <>
+              <p className="text-xs uppercase tracking-wider text-muted-foreground">
+                Principales réalisations
+              </p>
+              <div className="mt-3 grid gap-3 md:grid-cols-2">
+                {mainProjects.map((p) => (
+                  <Link
+                    key={p.id}
+                    to="/projects/$projectId"
+                    params={{ projectId: p.id }}
+                    className="group rounded-lg border border-border/50 bg-card/40 p-4 hover:bg-card/70 transition"
+                  >
+                    <p className="font-display font-medium group-hover:text-teal-soft transition">
+                      {p.name}
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
+                      {p.shortDescription}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
+
+          {otherProjects.length > 0 && (
+            <div className="mt-5">
+              <p className="text-xs uppercase tracking-wider text-muted-foreground">
+                Autres réalisations liées
+              </p>
+              <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                {otherProjects.map((p) => (
+                  <li key={p.id}>
+                    <Link
+                      to="/projects/$projectId"
+                      params={{ projectId: p.id }}
+                      className="inline-flex items-center gap-1 text-teal-soft hover:underline"
+                    >
+                      {p.name} <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </Section>
       )}
 
-      {otherProjects.length > 0 && (
-        <Section title="Autres réalisations liées">
-          <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-            {otherProjects.map((p) => (
-              <li key={p.id}>
-                <Link
-                  to="/projects/$projectId"
-                  params={{ projectId: p.id }}
-                  className="inline-flex items-center gap-1 text-teal-soft hover:underline"
-                >
-                  {p.name} <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
+      <PrevNext kind="skills" prev={prev} next={next} />
     </article>
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({
+  id,
+  title,
+  children,
+}: {
+  id?: string;
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
-    <section className="mt-12">
+    <section id={id} className="mt-12 scroll-mt-24">
       <h2 className="font-display text-2xl font-semibold mb-4">{title}</h2>
       <div className="text-muted-foreground leading-relaxed">{children}</div>
     </section>

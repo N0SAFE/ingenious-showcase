@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { profile } from "@/data/portfolio";
+import { TableOfContents } from "@/components/ArticleTools";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -40,12 +41,21 @@ function About() {
         plus clair pour ceux qui viennent après. J'ai appris à travailler par petites étapes
         vérifiables, à écrire les décisions pour qu'elles survivent à mon passage sur un projet, et
         à préférer une solution modeste qui tient plutôt qu'une architecture élégante que personne
-        ne saura reprendre. Les pages qui suivent exposent les valeurs qui guident ces choix, le
-        projet professionnel et personnel dans lequel je m'inscris, les qualités humaines sur
-        lesquelles je m'appuie et les centres d'intérêt qui les nourrissent.
+        ne saura reprendre. Cette exigence me suit dans les valeurs que je défends, le projet
+        professionnel et personnel dans lequel je m'inscris, les qualités humaines sur lesquelles je
+        m'appuie et les centres d'intérêt qui les nourrissent.
       </p>
 
-      <Section title="Mes valeurs">
+      <TableOfContents
+        items={[
+          { id: "valeurs", label: "Mes valeurs" },
+          { id: "projet", label: "Mon projet" },
+          { id: "qualites", label: "Mes qualités" },
+          { id: "interets", label: "Mes centres d'intérêt" },
+        ]}
+      />
+
+      <Section id="valeurs" title="Mes valeurs">
         <p>
           Je me reconnais dans le profil d'un{" "}
           <strong className="text-foreground">Expert en Ingénierie</strong> — humain, conscient et
@@ -79,7 +89,7 @@ function About() {
         </p>
       </Section>
 
-      <Section title="Mon projet professionnel et personnel">
+      <Section id="projet" title="Mon projet professionnel et personnel">
         <p>
           À court terme, je veux consolider mon expérience de{" "}
           <strong className="text-foreground">développeur full-stack</strong> sur des produits
@@ -110,7 +120,7 @@ function About() {
         </p>
       </Section>
 
-      <Section title="Mes principales qualités humaines">
+      <Section id="qualites" title="Mes principales qualités humaines">
         <p>
           Les qualités que l'on me reconnaît le plus souvent se sont construites dans des situations
           concrètes, notamment lors de migrations techniques, de refontes d'interfaces et d'échanges
@@ -149,7 +159,7 @@ function About() {
         </ul>
       </Section>
 
-      <Section title="Mes principaux centres d'intérêt">
+      <Section id="interets" title="Mes principaux centres d'intérêt">
         <p>
           En dehors du clavier, plusieurs pratiques nourrissent directement ma manière de travailler
           : elles m'entraînent à la patience, à l'observation et à la précision. La lecture d'essais
@@ -190,11 +200,19 @@ function About() {
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({
+  id,
+  title,
+  children,
+}: {
+  id?: string;
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
-    <section className="mt-14">
+    <section id={id} className="mt-14 scroll-mt-24">
       <h2 className="font-display text-2xl md:text-3xl font-semibold mb-5">{title}</h2>
-      <div className="prose prose-invert max-w-none text-muted-foreground leading-relaxed [&>p]:mt-4 [&>ul]:mt-4 [&>ul]:space-y-2 [&>ul]:list-disc [&>ul]:pl-6">
+      <div className="max-w-none text-muted-foreground leading-relaxed [&>p]:mt-4 [&>ul]:mt-4 [&>ul]:space-y-2 [&>ul]:list-disc [&>ul]:pl-6">
         {children}
       </div>
     </section>

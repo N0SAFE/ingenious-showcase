@@ -11,7 +11,7 @@ import {
 import appCss from "../styles.css?url";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { profile } from "@/data/portfolio";
+import { profile, skills } from "@/data/portfolio";
 
 const SITE_URL = "https://portfolio.sebille.net";
 const OG_IMAGE = `${SITE_URL}/portrait-mathis.svg`;
@@ -115,6 +115,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "twitter:description", content: profile.tagline },
       { name: "twitter:image", content: OG_IMAGE },
+      {
+        "script:ld+json": {
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: `${profile.firstName} ${profile.lastName}`,
+          jobTitle: profile.title,
+          email: `mailto:${profile.email}`,
+          telephone: profile.phone,
+          url: SITE_URL,
+          image: OG_IMAGE,
+          address: { "@type": "PostalAddress", addressLocality: profile.location },
+          sameAs: [profile.linkedin, profile.github].filter(Boolean),
+          knowsAbout: skills.map((s) => s.name),
+        },
+      },
     ],
     links: [
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },

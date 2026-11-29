@@ -83,7 +83,7 @@ export function SiteFooter() {
                 <a
                   href={profile.linkedin}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noreferrer me"
                   aria-label="Profil LinkedIn"
                   className="inline-flex p-1 -m-1 hover:text-foreground"
                 >
@@ -94,7 +94,7 @@ export function SiteFooter() {
                 <a
                   href={profile.github}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noreferrer me"
                   aria-label="Profil GitHub"
                   className="inline-flex p-1 -m-1 hover:text-foreground"
                 >
