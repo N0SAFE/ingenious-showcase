@@ -1,9 +1,50 @@
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
 
 export function readingMinutes(...texts: string[]) {
   const words = texts.join(" ").trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));
+}
+
+export function ReadingProgress() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  return (
+    <div aria-hidden className="fixed left-0 top-20 z-40 h-0.5 w-full bg-transparent print:hidden">
+      <div
+        className="h-full bg-teal transition-[width] duration-150"
+        style={{ width: `${progress}%` }}
+      />
+    </div>
+  );
+}
+
+export function BackToTop() {
+  return (
+    <div className="mt-12 text-right print:hidden">
+      <a
+        href="#contenu"
+        className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-teal-soft"
+      >
+        <ArrowUp className="h-3 w-3" /> Haut de page
+      </a>
+    </div>
+  );
 }
 
 export function TableOfContents({ items }: { items: { id: string; label: string }[] }) {

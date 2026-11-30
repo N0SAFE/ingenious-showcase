@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { profile } from "@/data/portfolio";
-import { TableOfContents } from "@/components/ArticleTools";
+import { TableOfContents, ReadingProgress, BackToTop } from "@/components/ArticleTools";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -20,6 +20,7 @@ export const Route = createFileRoute("/about")({
 function About() {
   return (
     <article className="mx-auto max-w-3xl px-6 py-20">
+      <ReadingProgress />
       <p className="text-xs uppercase tracking-[0.2em] text-teal-soft mb-4">
         Présentation générale
       </p>
@@ -160,6 +161,7 @@ function About() {
       </Section>
 
       <Section id="interets" title="Mes principaux centres d'intérêt">
+        {" "}
         <p>
           En dehors du clavier, plusieurs pratiques nourrissent directement ma manière de travailler
           : elles m'entraînent à la patience, à l'observation et à la précision. La lecture d'essais
@@ -196,6 +198,8 @@ function About() {
           </li>
         </ul>
       </Section>
+
+      <BackToTop />
     </article>
   );
 }

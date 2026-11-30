@@ -249,3 +249,38 @@
     transform: none;
   }
 }
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  header,
+  footer,
+  nav,
+  .fixed {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  main,
+  article {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  article * {
+    color: #111 !important;
+    background: transparent !important;
+    border-color: #ddd !important;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  a {
+    text-decoration: underline;
+  }
+}

@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Search, X } from "lucide-react";
 import { SkillsChart } from "@/components/SkillsChart";
 import { skills, type SkillCategory } from "@/data/portfolio";
 
@@ -44,6 +45,15 @@ export const Route = createFileRoute("/skills/")({
 function SkillsPage() {
   const techniqueCount = skills.filter((s) => s.category === "technique").length;
   const humaineCount = skills.length - techniqueCount;
+  const [query, setQuery] = useState("");
+  const [activeDomain, setActiveDomain] = useState<"all" | SkillCategory>("all");
+  const search = query.trim().toLowerCase();
+  const filtered = skills.filter(
+    (s) =>
+      (activeDomain === "all" || s.category === activeDomain) &&
+      (!search ||
+        `${s.name} ${s.shortDescription} ${s.improvement}`.toLowerCase().includes(search)),
+  );
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-20">
@@ -102,21 +112,81 @@ function SkillsPage() {
         <h2 className="font-display text-2xl md:text-3xl font-semibold mb-8">
           Toutes les compétences
         </h2>
+
+        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <label className="relative flex-1">
+            <span className="sr-only">Rechercher une compétence</span>
+            <Search
+              aria-hidden
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Rechercher une compétence…"
+              className="w-full rounded-full border border-border/60 bg-card/40 py-2.5 pl-9 pr-9 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-teal/60 focus:outline-none focus:ring-2 focus:ring-teal/30"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="Effacer la recherche"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground hover:text-foreground"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </label>
+
+          <div className="flex gap-2" role="group" aria-label="Filtrer par domaine">
+            {[
+              { value: "all", label: "Toutes" },
+              { value: "technique", label: "Techniques" },
+              { value: "humaine", label: "Humaines" },
+            ].map((filter) => {
+              const active = activeDomain === filter.value;
+              return (
+                <button
+                  key={filter.value}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setActiveDomain(filter.value as "all" | SkillCategory)}
+                  className={
+                    active
+                      ? "rounded-full border border-teal/50 bg-teal/15 px-3 py-1.5 text-xs font-medium text-teal-soft"
+                      : "rounded-full border border-border/60 bg-card/30 px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground"
+                  }
+                >
+                  {filter.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <p aria-live="polite" className="mb-6 text-xs text-muted-foreground">
+          {filtered.length} compétence{filtered.length > 1 ? "s" : ""} affichée
+          {filtered.length > 1 ? "s" : ""}
+          {activeDomain !== "all" || search ? " avec ces critères" : ""}.
+        </p>
+
         <div className="space-y-10">
-          {domains.map((domain) => (
-            <section key={domain.category}>
-              <h3 className="font-display text-lg font-semibold mb-4 flex items-center gap-2">
-                <span
-                  className={`h-2 w-2 rounded-full ${
-                    domain.category === "technique" ? "bg-teal" : "bg-teal-soft"
-                  }`}
-                />
-                {domain.title}
-              </h3>
-              <div className="grid gap-3 md:grid-cols-2">
-                {skills
-                  .filter((s) => s.category === domain.category)
-                  .map((s) => {
+          {domains.map((domain) => {
+            const items = filtered.filter((s) => s.category === domain.category);
+            if (items.length === 0) return null;
+            return (
+              <section key={domain.category}>
+                <h3 className="font-display text-lg font-semibold mb-4 flex items-center gap-2">
+                  <span
+                    className={`h-2 w-2 rounded-full ${
+                      domain.category === "technique" ? "bg-teal" : "bg-teal-soft"
+                    }`}
+                  />
+                  {domain.title}
+                </h3>
+                <div className="grid gap-3 md:grid-cols-2">
+                  {items.map((s) => {
                     const lowest = lowestIds.has(s.id);
                     return (
                       <Link
@@ -142,9 +212,16 @@ function SkillsPage() {
                       </Link>
                     );
                   })}
-              </div>
-            </section>
-          ))}
+                </div>
+              </section>
+            );
+          })}
+
+          {filtered.length === 0 && (
+            <div className="rounded-xl border border-dashed border-border/60 bg-card/30 p-8 text-center text-sm text-muted-foreground">
+              Aucune compétence ne correspond à cette recherche.
+            </div>
+          )}
         </div>
       </div>
     </div>

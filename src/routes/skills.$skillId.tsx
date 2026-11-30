@@ -1,7 +1,13 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { skills, projects, type Project } from "@/data/portfolio";
-import { PrevNext, TableOfContents, readingMinutes } from "@/components/ArticleTools";
+import {
+  PrevNext,
+  TableOfContents,
+  readingMinutes,
+  ReadingProgress,
+  BackToTop,
+} from "@/components/ArticleTools";
 
 export const Route = createFileRoute("/skills/$skillId")({
   loader: ({ params }) => {
@@ -55,6 +61,7 @@ function SkillDetail() {
 
   return (
     <article className="mx-auto max-w-3xl px-6 py-20">
+      <ReadingProgress />
       <Link
         to="/skills"
         className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-8"
@@ -73,6 +80,13 @@ function SkillDetail() {
         {skill.name}
       </h1>
       <p className="mt-5 text-lg text-muted-foreground">{skill.shortDescription}</p>
+
+      <div className="mt-6 rounded-xl border border-dashed border-teal/40 bg-teal/5 px-5 py-4">
+        <p className="font-display text-[10px] font-semibold uppercase tracking-[0.25em] text-teal-soft">
+          Priorité de progression
+        </p>
+        <p className="mt-2 text-sm text-muted-foreground">{skill.improvement}</p>
+      </div>
 
       {/* Sous-menu vers toutes les compétences */}
       <nav
@@ -222,6 +236,7 @@ function SkillDetail() {
         </Section>
       )}
 
+      <BackToTop />
       <PrevNext kind="skills" prev={prev} next={next} />
     </article>
   );

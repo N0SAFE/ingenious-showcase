@@ -1,7 +1,13 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { experiences, projects, skills, type Project, type Skill } from "@/data/portfolio";
-import { PrevNext, TableOfContents, readingMinutes } from "@/components/ArticleTools";
+import {
+  PrevNext,
+  TableOfContents,
+  readingMinutes,
+  ReadingProgress,
+  BackToTop,
+} from "@/components/ArticleTools";
 
 const SITE_URL = "https://portfolio.sebille.net";
 
@@ -61,6 +67,7 @@ function ProjectDetail() {
 
   return (
     <article className="mx-auto max-w-3xl px-6 py-20">
+      <ReadingProgress />
       <Link
         to="/projects"
         className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-8"
@@ -245,6 +252,7 @@ function ProjectDetail() {
         </Section>
       )}
 
+      <BackToTop />
       <PrevNext kind="projects" prev={prev} next={next} />
     </article>
   );
