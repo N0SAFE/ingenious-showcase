@@ -57,3 +57,14 @@ Le site est servi sur `https://portfolio.sebille.net`. Le build doit être rég�
 ```bash
 npm run build
 ```
+
+Le service local est maintenu par deux agents launchd :
+
+- `com.mathis.portfolio` : `npm run preview` sur `http://localhost:80`
+- `com.mathis.cloudflared-portfolio` : tunnel Cloudflare `portfolio-local` (`~/.cloudflared/portfolio-local.yml`)
+
+Après un rebuild, redémarrer le service :
+
+```bash
+launchctl kickstart -k gui/$(id -u)/com.mathis.portfolio
+```
