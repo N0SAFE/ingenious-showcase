@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { skills, projects, type Project } from "@/data/portfolio";
+import { SkillIcon } from "@/components/SkillIcon";
 import {
   PrevNext,
   TableOfContents,
@@ -69,16 +70,21 @@ function SkillDetail() {
         <ArrowLeft className="h-4 w-4" /> Toutes les compétences
       </Link>
 
-      <p className="text-xs uppercase tracking-[0.2em] text-teal-soft mb-2">
-        {skill.category === "technique" ? "Compétence technique" : "Compétence humaine"}
-      </p>
-      <p className="text-sm text-muted-foreground mb-4">
-        Niveau {skill.level} / 100 · Rang {String(rank).padStart(2, "0")}/10 · {minutes} min de
-        lecture
-      </p>
-      <h1 className="font-display text-4xl md:text-5xl font-semibold leading-tight">
-        {skill.name}
-      </h1>
+      <div className="flex items-start gap-4">
+        <SkillIcon skillId={skill.id} category={skill.category} size="lg" className="mt-0.5" />
+        <div className="min-w-0">
+          <p className="text-xs uppercase tracking-[0.2em] text-teal-soft mb-2">
+            {skill.category === "technique" ? "Compétence technique" : "Compétence humaine"}
+          </p>
+          <p className="text-sm text-muted-foreground mb-4">
+            Niveau {skill.level} / 100 · Rang {String(rank).padStart(2, "0")}/10 · {minutes} min de
+            lecture
+          </p>
+          <h1 className="font-display text-4xl md:text-5xl font-semibold leading-tight">
+            {skill.name}
+          </h1>
+        </div>
+      </div>
       <p className="mt-5 text-lg text-muted-foreground">{skill.shortDescription}</p>
 
       <div className="mt-6 rounded-xl border border-dashed border-teal/40 bg-teal/5 px-5 py-4">

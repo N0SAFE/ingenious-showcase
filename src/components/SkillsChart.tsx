@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { SkillIcon } from "@/components/SkillIcon";
 import { skills, type Skill } from "@/data/portfolio";
 
 const rankById = new Map(
@@ -55,34 +56,39 @@ function SkillColumn({ title, items, accent }: { title: string; items: Skill[]; 
           return (
             <li key={s.id}>
               <Link to="/skills/$skillId" params={{ skillId: s.id }} className="block group">
-                <div className="flex items-baseline justify-between gap-2 text-sm mb-1.5">
-                  <span className="font-medium group-hover:text-teal-soft transition-colors">
-                    <span className="text-muted-foreground/60 tabular-nums mr-2">
-                      {String(rank).padStart(2, "0")}/10
-                    </span>
-                    {s.name}
-                    {lowest && (
-                      <span className="ml-2 inline-block rounded-full border border-destructive/40 bg-destructive/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-destructive align-middle">
-                        À consolider
+                <div className="flex items-center gap-3">
+                  <SkillIcon skillId={s.id} category={s.category} size="sm" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-2 text-sm mb-1.5">
+                      <span className="font-medium group-hover:text-teal-soft transition-colors">
+                        <span className="text-muted-foreground/60 tabular-nums mr-2">
+                          {String(rank).padStart(2, "0")}/10
+                        </span>
+                        {s.name}
+                        {lowest && (
+                          <span className="ml-2 inline-block rounded-full border border-destructive/40 bg-destructive/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-destructive align-middle">
+                            À consolider
+                          </span>
+                        )}
                       </span>
-                    )}
-                  </span>
-                  <span className="text-xs text-muted-foreground tabular-nums whitespace-nowrap">
-                    Niveau {s.level} / 100
-                  </span>
-                </div>
-                <div
-                  className="h-2 rounded-full bg-secondary/40 overflow-hidden"
-                  role="meter"
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={s.level}
-                  aria-label={`${s.name} : ${s.level} sur 100`}
-                >
-                  <div
-                    className={`h-full ${accent} transition-all duration-700 group-hover:brightness-125`}
-                    style={{ width: `${width}%` }}
-                  />
+                      <span className="text-xs text-muted-foreground tabular-nums whitespace-nowrap">
+                        Niveau {s.level} / 100
+                      </span>
+                    </div>
+                    <div
+                      className="h-2 rounded-full bg-secondary/40 overflow-hidden"
+                      role="meter"
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={s.level}
+                      aria-label={`${s.name} : ${s.level} sur 100`}
+                    >
+                      <div
+                        className={`h-full ${accent} transition-all duration-700 group-hover:brightness-125`}
+                        style={{ width: `${width}%` }}
+                      />
+                    </div>
+                  </div>
                 </div>
               </Link>
             </li>

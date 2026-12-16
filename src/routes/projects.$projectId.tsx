@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Briefcase } from "lucide-react";
 import { experiences, projects, skills, type Project, type Skill } from "@/data/portfolio";
+import { SkillIcon } from "@/components/SkillIcon";
 import {
   PrevNext,
   TableOfContents,
@@ -46,6 +47,9 @@ export const Route = createFileRoute("/projects/$projectId")({
 
 function ProjectDetail() {
   const { project } = Route.useLoaderData();
+  const relatedExperiences = experiences.filter(
+    (e) => e.kind === "entreprise" && e.relatedProjectIds?.includes(project.id),
+  );
   const relatedSkills = project.relatedSkillIds
     .map((id) => skills.find((s) => s.id === id))
     .filter((s): s is Skill => Boolean(s));
@@ -100,6 +104,25 @@ function ProjectDetail() {
           <ArrowLeft className="h-3.5 w-3.5" /> Retour aux réalisations
         </Link>
       </div>
+
+      {relatedExperiences.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {relatedExperiences.map((exp) => (
+            <Link
+              key={exp.id}
+              to="/journey"
+              hash={exp.id}
+              className="inline-flex items-center gap-2 rounded-xl border border-teal/40 bg-teal/10 px-3.5 py-2 text-sm text-teal-soft transition hover:border-teal/60 hover:bg-teal/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              <Briefcase aria-hidden className="h-4 w-4 shrink-0" />
+              <span>
+                Voir dans mon parcours : {exp.position} — {exp.company} ({exp.period})
+              </span>
+              <ArrowRight aria-hidden className="h-3.5 w-3.5 shrink-0" />
+            </Link>
+          ))}
+        </div>
+      )}
 
       {project.cover && (
         <div className="mt-8 overflow-hidden rounded-2xl border border-border/50 bg-card/40 shadow-card">
@@ -214,17 +237,20 @@ function ProjectDetail() {
                 key={s.id}
                 to="/skills/$skillId"
                 params={{ skillId: s.id }}
-                className="group rounded-lg border border-border/50 bg-card/40 p-4 hover:bg-card/70 transition flex items-center justify-between"
+                className="group flex items-center justify-between gap-3 rounded-lg border border-border/50 bg-card/40 p-4 hover:bg-card/70 transition"
               >
-                <div>
-                  <p className="font-display font-medium group-hover:text-teal-soft transition">
-                    {s.name}
-                  </p>
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    {s.category === "technique" ? "Technique" : "Humaine"}
-                  </p>
+                <div className="flex min-w-0 items-center gap-3">
+                  <SkillIcon skillId={s.id} category={s.category} size="sm" />
+                  <div className="min-w-0">
+                    <p className="font-display font-medium group-hover:text-teal-soft transition">
+                      {s.name}
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      {s.category === "technique" ? "Technique" : "Humaine"}
+                    </p>
+                  </div>
                 </div>
-                <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-teal-soft transition" />
+                <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-teal-soft transition" />
               </Link>
             ))}
           </div>

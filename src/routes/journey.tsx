@@ -1,5 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
 import { Briefcase, GraduationCap, Award, ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { experiences, projects, skills, type Experience } from "@/data/portfolio";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -43,9 +45,33 @@ type JourneyExperience = Experience & {
 };
 
 function JourneyPage() {
+  const location = useLocation();
   const sorted = [...(experiences as JourneyExperience[])].sort(
     (a, b) => b.startYear - a.startYear || (b.endYear ?? b.startYear) - (a.endYear ?? a.startYear),
   );
+  const routeHash = location.hash;
+  const [activeId, setActiveId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const syncHash = () => {
+      const hash = window.location.hash.replace(/^#/, "") || routeHash;
+      setActiveId(experiences.some((e) => e.id === hash) ? hash : null);
+    };
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, [routeHash]);
+
+  useEffect(() => {
+    if (!activeId) return;
+    const timeout = window.setTimeout(() => {
+      const el = document.getElementById(activeId);
+      if (!el) return;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    }, 100);
+    return () => window.clearTimeout(timeout);
+  }, [activeId]);
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-20 overflow-x-hidden">
@@ -66,16 +92,26 @@ function JourneyPage() {
             const side = i % 2 === 0 ? "md:pr-[52%]" : "md:pl-[52%]";
             const align = i % 2 === 0 ? "md:text-right" : "md:text-left";
             const title = exp.position ?? exp.diploma ?? exp.title ?? "Expérience";
+            const active = exp.id === activeId;
 
             return (
-              <li key={exp.id} className="relative">
+              <li key={exp.id} id={exp.id} className="relative scroll-mt-28">
                 <span
                   aria-hidden
-                  className="absolute left-4 md:left-1/2 -translate-x-1/2 top-6 h-3 w-3 rounded-full bg-teal shadow-glow"
+                  className={cn(
+                    "absolute left-4 md:left-1/2 -translate-x-1/2 top-6 h-3 w-3 rounded-full bg-teal shadow-glow transition-all duration-300",
+                    active &&
+                      "scale-125 bg-teal-soft shadow-[0_0_18px_4px_oklch(0.78_0.09_200/0.65)]",
+                  )}
                 />
                 <div className={`pl-12 md:pl-0 ${side}`}>
                   <article
-                    className={`rounded-xl border border-border/50 bg-card/40 backdrop-blur p-4 sm:p-5 shadow-card max-w-md w-full ${align}`}
+                    className={cn(
+                      "rounded-xl border border-border/50 bg-card/40 backdrop-blur p-4 sm:p-5 shadow-card max-w-md w-full transition-all duration-300",
+                      align,
+                      active &&
+                        "border-teal/70 bg-teal/10 ring-2 ring-teal/40 shadow-[0_0_40px_-8px_oklch(0.6_0.11_205/0.55)]",
+                    )}
                   >
                     <div className="flex items-start gap-3 min-w-0">
                       <Icon aria-hidden className="h-5 w-5 text-teal shrink-0 mt-0.5" />

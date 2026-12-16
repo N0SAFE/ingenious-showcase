@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Search, X } from "lucide-react";
 import { SkillsChart } from "@/components/SkillsChart";
+import { SkillIcon } from "@/components/SkillIcon";
 import { skills, type SkillCategory } from "@/data/portfolio";
 
 const lowestIds = new Set(
@@ -89,19 +90,24 @@ function SkillsPage() {
               params={{ skillId: s.id }}
               className="group rounded-lg border border-dashed border-border/60 bg-card/30 p-5 hover:bg-card/60 transition"
             >
-              <p className="text-[11px] uppercase tracking-wide text-teal-soft">
-                {s.category === "technique" ? "Technique" : "Humaine"}
-              </p>
-              <p className="mt-1 font-display font-medium group-hover:text-teal-soft transition">
-                {s.name}
-              </p>
-              <p className="text-xs text-muted-foreground mt-1">Niveau {s.level} / 100</p>
-              <div className="mt-3 text-sm text-muted-foreground">
-                <RichText text={s.improvement} />
+              <div className="flex items-start gap-4">
+                <SkillIcon skillId={s.id} category={s.category} />
+                <div className="min-w-0 flex-1">
+                  <p className="text-[11px] uppercase tracking-wide text-teal-soft">
+                    {s.category === "technique" ? "Technique" : "Humaine"}
+                  </p>
+                  <p className="mt-1 font-display font-medium group-hover:text-teal-soft transition">
+                    {s.name}
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-1">Niveau {s.level} / 100</p>
+                  <div className="mt-3 text-sm text-muted-foreground">
+                    <RichText text={s.improvement} />
+                  </div>
+                  <p className="mt-3 border-l-2 border-teal/40 pl-3 text-sm text-muted-foreground">
+                    <InlineBold text={firstSentence(s.selfCritique.margin)} />
+                  </p>
+                </div>
               </div>
-              <p className="mt-3 border-l-2 border-teal/40 pl-3 text-sm text-muted-foreground">
-                <InlineBold text={firstSentence(s.selfCritique.margin)} />
-              </p>
             </Link>
           ))}
         </div>
@@ -193,22 +199,25 @@ function SkillsPage() {
                         key={s.id}
                         to="/skills/$skillId"
                         params={{ skillId: s.id }}
-                        className="group flex items-center justify-between rounded-lg border border-border/50 bg-card/40 backdrop-blur p-4 hover:bg-card/70 transition"
+                        className="group flex items-center justify-between gap-3 rounded-lg border border-border/50 bg-card/40 backdrop-blur p-4 hover:bg-card/70 transition"
                       >
-                        <div>
-                          <p className="font-display font-medium group-hover:text-teal-soft transition">
-                            {s.name}
-                            {lowest && (
-                              <span className="ml-2 inline-block rounded-full border border-destructive/40 bg-destructive/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-destructive align-middle">
-                                À consolider
-                              </span>
-                            )}
-                          </p>
-                          <p className="text-xs text-muted-foreground mt-0.5">
-                            Niveau {s.level} / 100
-                          </p>
+                        <div className="flex min-w-0 items-center gap-3">
+                          <SkillIcon skillId={s.id} category={s.category} size="sm" />
+                          <div className="min-w-0">
+                            <p className="font-display font-medium group-hover:text-teal-soft transition">
+                              {s.name}
+                              {lowest && (
+                                <span className="ml-2 inline-block rounded-full border border-destructive/40 bg-destructive/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-destructive align-middle">
+                                  À consolider
+                                </span>
+                              )}
+                            </p>
+                            <p className="text-xs text-muted-foreground mt-0.5">
+                              Niveau {s.level} / 100
+                            </p>
+                          </div>
                         </div>
-                        <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-teal-soft transition" />
+                        <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-teal-soft transition" />
                       </Link>
                     );
                   })}
