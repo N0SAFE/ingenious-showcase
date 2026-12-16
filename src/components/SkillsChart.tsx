@@ -13,7 +13,7 @@ const lowestIds = new Set(
 
 /**
  * Schéma synthétique comparant toutes les compétences.
- * Barres normalisées dans chaque domaine pour rendre les écarts visibles,
+ * Barres sur une échelle commune de 0 à 100,
  * niveau absolu et rang global conservés en texte.
  */
 export function SkillsChart() {
@@ -36,8 +36,6 @@ export function SkillsChart() {
 
 function SkillColumn({ title, items, accent }: { title: string; items: Skill[]; accent: string }) {
   const sorted = [...items].sort((a, b) => b.level - a.level);
-  const min = Math.min(...items.map((s) => s.level));
-  const max = Math.max(...items.map((s) => s.level));
 
   return (
     <div className="rounded-xl border border-border/50 bg-card/40 backdrop-blur p-6 shadow-card">
@@ -46,12 +44,11 @@ function SkillColumn({ title, items, accent }: { title: string; items: Skill[]; 
         {title}
       </h3>
       <p className="text-xs text-muted-foreground mb-6">
-        Barres normalisées dans ce domaine, du plus élevé au plus faible.
+        Barres sur une échelle commune de 0 à 100, du plus élevé au plus faible.
       </p>
       <ul className="space-y-4">
         {sorted.map((s) => {
-          const ratio = max === min ? 1 : (s.level - min) / (max - min);
-          const width = 22 + ratio * 78;
+          const width = Math.min(100, Math.max(0, s.level));
           const rank = rankById.get(s.id) ?? 0;
           const lowest = lowestIds.has(s.id);
 

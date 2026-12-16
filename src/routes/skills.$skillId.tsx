@@ -172,18 +172,16 @@ function SkillDetail() {
         </dl>
       </Section>
 
-      <Section id="evolution" title="Mon évolution">
+      <Section id="evolution" title="Mon évolution dans cette compétence">
         <RichText text={skill.evolution.targetLevel} label="Cap visé" />
         <p className="mt-4 font-display font-semibold text-foreground">
           Formations en cours ou à venir
         </p>
-        <ul className="mt-2 list-disc space-y-2 pl-6">
+        <div className="mt-3 space-y-3">
           {skill.evolution.trainings.map((t, i) => (
-            <li key={i}>
-              <RichText text={t} />
-            </li>
+            <RichText key={i} text={t} />
           ))}
-        </ul>
+        </div>
       </Section>
 
       {related.length > 0 && (

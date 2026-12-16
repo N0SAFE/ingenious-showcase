@@ -102,7 +102,7 @@ export const profile: Profile = {
   location: "Therdonne, France",
   linkedin: "https://www.linkedin.com/in/mathis-sebille-68b791396/",
   github: "https://github.com/N0SAFE",
-  photoUrl: "/portrait-mathis.svg",
+  photoUrl: "/portrait-mathis.jpg",
   initials: "MS",
 };
 
@@ -114,7 +114,7 @@ export const skills: Skill[] = [
     level: 90,
     shortDescription: "Le socle de presque tous mes projets web.",
     definition:
-      "TypeScript et JavaScript sont les langages que j'utilise tous les jours en entreprise, sur des interfaces métier, des API et des scripts d'outillage, comme sur mes projets personnels. En contexte professionnel, cette compétence sert surtout à sécuriser les frontières entre les couches : contrats d'API, types partagés, refactorings et migrations progressives. Le sujet reste très actuel : avec la généralisation des assistants de code et de la génération automatique, le typage redevient un point de contrôle essentiel — il ne remplace pas la relecture, mais il rend les erreurs visibles plus tôt.",
+      "TypeScript et JavaScript sont les langages que j'utilise tous les jours en entreprise, sur des interfaces métier, des API et des scripts d'outillage, comme sur mes projets personnels. En alternance chez Affluences depuis novembre 2024, je m'en sers pour la migration AngularJS → Angular 18 et les écrans d'analyse d'affluence ; sur Fondations, ils structurent les contrats partagés entre le front et l'API. En contexte professionnel, cette compétence sert surtout à sécuriser les frontières entre les couches : contrats d'API, types partagés, refactorings et migrations progressives. Le sujet reste très actuel : avec la généralisation des assistants de code et de la génération automatique, le typage redevient un point de contrôle essentiel — il ne remplace pas la relecture, mais il rend les erreurs visibles plus tôt.",
     improvement:
       "Progresser sur les types avancés (génériques, types conditionnels) et sur la conception de contrats partagés entre plusieurs applications.",
     anecdotes: [
@@ -174,7 +174,7 @@ export const skills: Skill[] = [
     level: 88,
     shortDescription: "Faire dialoguer proprement plusieurs systèmes.",
     definition:
-      "L'intégration d'API consiste à faire communiquer un front, un backend et des services externes sans transformer le produit en usine à gaz. En entreprise, je l'ai pratiquée sur des interfaces métier qui agrègent des données d'affluence et sur des intégrations de canaux externes. Le sujet est au cœur de l'actualité technique : les produits s'appuient de plus en plus sur des écosystèmes d'API et de services tiers, et la qualité d'une intégration se juge autant à ses contrats qu'à sa gestion des erreurs, des quotas et des cas limites.",
+      "L'intégration d'API consiste à faire communiquer un front, un backend et des services externes sans transformer le produit en usine à gaz. En alternance chez Sitel Group (aujourd'hui Foundever) de 2022 à 2023, je l'ai pratiquée sur les API Facebook, Twitter et Twilio au sein d'une plateforme de gestion des canaux ; depuis novembre 2024 chez Affluences, je l'applique aux flux de données d'affluence. Le sujet est au cœur de l'actualité technique : les produits s'appuient de plus en plus sur des écosystèmes d'API et de services tiers, et la qualité d'une intégration se juge autant à ses contrats qu'à sa gestion des erreurs, des quotas et des cas limites.",
     improvement:
       "Renforcer la résilience des intégrations : timeouts, reprises, observabilité et documentation des erreurs.",
     anecdotes: [
@@ -233,7 +233,7 @@ export const skills: Skill[] = [
     level: 84,
     shortDescription: "Construire des interfaces solides sur des applications métier.",
     definition:
-      "J'utilise Angular en entreprise sur des applications métier où la structure compte autant que la vitesse d'exécution : écrans d'administration, tableaux de bord, formulaires riches. La compétence ne se limite pas au framework : elle demande de comprendre les états, les règles métier et les composants partagés. Le framework évolue vite — signaux, composants standalone, nouvelles APIs de contrôle de flux — et cette accélération rend la veille indispensable pour ne pas figer une base sur des patterns déjà condamnés.",
+      "J'utilise Angular en entreprise sur des applications métier où la structure compte autant que la vitesse d'exécution : écrans d'administration, tableaux de bord, formulaires riches. Chez Affluences depuis novembre 2024, je travaille sur des applications métier et participe à la migration AngularJS → Angular 18 (sorti en 2024). La compétence ne se limite pas au framework : elle demande de comprendre les états, les règles métier et les composants partagés. Le framework évolue vite — signaux, composants standalone, nouvelles APIs de contrôle de flux — et cette accélération rend la veille indispensable pour ne pas figer une base sur des patterns déjà condamnés.",
     improvement:
       "Aller plus loin sur les patterns d'architecture Angular et sur la migration complète vers les signaux.",
     anecdotes: [
@@ -291,7 +291,7 @@ export const skills: Skill[] = [
     level: 82,
     shortDescription: "Structurer des backends propres et lisibles.",
     definition:
-      "NestJS est mon cadre de prédilection pour poser un backend compréhensible : modules, services, contrôleurs, validation et injection de dépendances. En entreprise, je l'ai utilisé pour construire des BFF et des API métier qui restent simples à faire évoluer. Le framework reste très présent dans l'écosystème Node : les versions se succèdent régulièrement et l'intérêt pour les architectures modulaires en fait un choix courant pour des backends d'équipe, à condition de ne pas confondre structure et complexité.",
+      "NestJS est mon cadre de prédilection pour poser un backend compréhensible : modules, services, contrôleurs, validation et injection de dépendances. Sur le terrain, je l'utilise comme BFF pendant la migration AngularJS → Angular 18 chez Affluences depuis novembre 2024, et comme API du monorepo Fondations, pour construire des backends simples à faire évoluer. Le framework reste très présent dans l'écosystème Node : les versions se succèdent régulièrement et l'intérêt pour les architectures modulaires en fait un choix courant pour des backends d'équipe, à condition de ne pas confondre structure et complexité.",
     improvement:
       "Mieux découpler les modules et rendre les services plus faciles à tester isolément.",
     anecdotes: [
@@ -345,7 +345,7 @@ export const skills: Skill[] = [
     level: 82,
     shortDescription: "Rendre le travail technique plus fluide pour les développeurs.",
     definition:
-      "L'expérience développeur regroupe tout ce qui permet à une équipe d'avancer sans friction : conventions, outillage, documentation, structure du code, automatisation et qualité des messages d'erreur. En entreprise, cela se traduit par des refactorings réguliers et des conventions plus claires ; sur mes projets personnels, par un socle de démarrage complet. Le sujet gagne en visibilité avec la multiplication des outils et des assistants de code : le DX n'est plus un confort, c'est un levier de qualité et d'attractivité pour les équipes.",
+      "L'expérience développeur regroupe tout ce qui permet à une équipe d'avancer sans friction : conventions, outillage, documentation, structure du code, automatisation et qualité des messages d'erreur. Chez Affluences depuis novembre 2024, cela se traduit par des refactorings réguliers, un alignement des règles ESLint/Prettier et une migration progressive vers les signaux Angular ; sur Fondations, par un monorepo Turborepo/NestJS/Next.js/Docker Compose complet. Le sujet gagne en visibilité avec la multiplication des outils et des assistants de code : le DX n'est plus un confort, c'est un levier de qualité et d'attractivité pour les équipes.",
     improvement:
       "Mieux mesurer l'impact réel des améliorations de DX et documenter les décisions d'architecture.",
     anecdotes: [
@@ -403,7 +403,7 @@ export const skills: Skill[] = [
     level: 79,
     shortDescription: "Rendre les environnements reproductibles et simples à lancer.",
     definition:
-      "Docker et Compose me servent à décrire un environnement plutôt qu'à le reconstruire à la main sur chaque machine : services applicatifs, base de données, reverse proxy et dépendances. En contexte professionnel, cette compétence évite les divergences entre postes et facilite l'intégration ; sur mes projets, elle permet de reproduire une plateforme complète localement. Le sujet revient au premier plan avec la volonté de reprendre la main sur l'infrastructure : auto-hébergement, déploiements reproductibles et maîtrise des données redeviennent des critères de choix.",
+      "Docker et Compose me servent à décrire un environnement plutôt qu'à le reconstruire à la main sur chaque machine : services applicatifs, base de données, reverse proxy et dépendances. Sur Fondations, Docker Compose démarre le front, l'API et les services en une commande ; sur Amarrage, je pratique Docker Swarm, Traefik et PostgreSQL multi-nœuds. En contexte professionnel, cette compétence évite les divergences entre postes et facilite l'intégration ; sur mes projets, elle permet de reproduire une plateforme complète localement. Le sujet revient au premier plan avec la volonté de reprendre la main sur l'infrastructure : auto-hébergement, déploiements reproductibles et maîtrise des données redeviennent des critères de choix.",
     improvement:
       "Approfondir l'orchestration multi-services et la gestion des secrets en environnement conteneurisé.",
     anecdotes: [
@@ -457,7 +457,7 @@ export const skills: Skill[] = [
     level: 92,
     shortDescription: "Apprendre en autonomie et aller chercher l'information soi-même.",
     definition:
-      "La curiosité, dans mon travail, consiste à comprendre un sujet avant de l'utiliser : lire la documentation, comparer les approches, tester des hypothèses et accepter de revenir sur une conviction. En entreprise, elle permet de ne pas dépendre uniquement des habitudes de l'équipe. Dans un métier où les outils et les pratiques évoluent vite — frameworks, infrastructures, assistants de code — elle conditionne la capacité à rester utile. Elle doit néanmoins rester cadrée par un objectif, sinon elle devient de la dispersion.",
+      "La curiosité, dans mon travail, consiste à comprendre un sujet avant de l'utiliser : lire la documentation, comparer les approches, tester des hypothèses et accepter de revenir sur une conviction. Chez Affluences depuis novembre 2024, cela m'a demandé de comprendre le legacy AngularJS et les règles métier d'affluence avant la migration vers Angular 18 ; sur Amarrage, j'ai appris Docker Swarm, Traefik et oRPC par la pratique. Dans un métier où les outils et les pratiques évoluent vite — frameworks, infrastructures, assistants de code — elle conditionne la capacité à rester utile. Elle doit néanmoins rester cadrée par un objectif, sinon elle devient de la dispersion.",
     improvement: "Structurer davantage ma veille et mes apprentissages pour éviter la dispersion.",
     anecdotes: [
       {
@@ -512,7 +512,7 @@ export const skills: Skill[] = [
     level: 87,
     shortDescription: "Chercher la cause réelle avant de corriger le symptôme.",
     definition:
-      "Résoudre un problème, c'est d'abord accepter de le comprendre : reproduire, isoler, formuler une hypothèse, puis choisir la correction la plus simple. En entreprise, cette compétence intervient autant sur un bug que sur un désaccord fonctionnel ou une migration bloquée. Elle reste centrale dans un métier où les incidents sont de plus en plus distribués — services tiers, files d'attente, environnements conteneurisés — et où un symptôme visible peut cacher une cause située plusieurs couches plus bas. Elle demande de résister à la tentation du correctif rapide, qui soulage sur le moment mais déplace souvent le problème.",
+      "Résoudre un problème, c'est d'abord accepter de le comprendre : reproduire, isoler, formuler une hypothèse, puis choisir la correction la plus simple. Chez Affluences depuis novembre 2024, j'ai choisi une migration progressive d'AngularJS vers Angular 18 plutôt qu'une réécriture complète, et tracé une régression récurrente jusqu'à une règle de lint désactivée. Cette compétence reste centrale dans un métier où les incidents sont de plus en plus distribués — services tiers, files d'attente, environnements conteneurisés — et où un symptôme visible peut cacher une cause située plusieurs couches plus bas. Elle demande de résister à la tentation du correctif rapide, qui soulage sur le moment mais déplace souvent le problème.",
     improvement:
       "Arbitrer plus vite entre une correction immédiate et une correction structurelle.",
     anecdotes: [
@@ -570,7 +570,7 @@ export const skills: Skill[] = [
     level: 86,
     shortDescription: "S'ajuster vite sans perdre le cap.",
     definition:
-      "L'adaptabilité consiste à changer de contexte, de stack ou de contrainte sans perdre le fil du projet. En entreprise, elle est indispensable face aux priorités qui bougent, aux bases legacy et aux équipes qui évoluent. Le contexte actuel l'accentue : les stacks se renouvellent vite, les projets changent de périmètre et les outils d'assistance modifient les habitudes de travail. Elle ne signifie pas accepter n'importe quelle direction : elle doit rester guidée par une compréhension claire de l'objectif.",
+      "L'adaptabilité consiste à changer de contexte, de stack ou de contrainte sans perdre le fil du projet. En alternance chez Sitel Group en 2022–2023, j'ai travaillé sur les API Facebook, Twitter et Twilio, puis chez Affluences depuis novembre 2024 sur la migration AngularJS → Angular 18, en parallèle de projets personnels qui couvrent front, API et infrastructure. Le contexte actuel l'accentue : les stacks se renouvellent vite, les projets changent de périmètre et les outils d'assistance modifient les habitudes de travail. Elle ne signifie pas accepter n'importe quelle direction : elle doit rester guidée par une compréhension claire de l'objectif.",
     improvement:
       "Mieux expliciter mes critères d'adaptation pour éviter de donner l'impression d'accepter toutes les directions.",
     anecdotes: [
@@ -626,7 +626,7 @@ export const skills: Skill[] = [
     level: 83,
     shortDescription: "Faire circuler l'information sans perdre le sens.",
     definition:
-      "Communiquer, dans un contexte technique, c'est comprendre une demande, la reformuler et restituer une solution sans la déformer. En entreprise, cela passe par des échanges avec les équipes métier, la documentation et la revue de code ; sur un projet personnel, par la rédaction des décisions d'architecture. Dans un contexte où les équipes sont souvent distribuées et où les échanges passent de plus en plus par l'écrit et les outils collaboratifs, la communication n'est pas un supplément : elle conditionne la qualité de l'intégration et la confiance dans les choix techniques.",
+      "Communiquer, dans un contexte technique, c'est comprendre une demande, la reformuler et restituer une solution sans la déformer. Chez Affluences depuis novembre 2024, cela passe par des échanges avec les équipes métier pour la page d'analyse d'affluence ; chez Sitel Group en 2020, par le support et la formation d'utilisateurs non techniques ; sur Amarrage, par la documentation Fumadocs. Dans un contexte où les équipes sont souvent distribuées et où les échanges passent de plus en plus par l'écrit et les outils collaboratifs, la communication n'est pas un supplément : elle conditionne la qualité de l'intégration et la confiance dans les choix techniques.",
     improvement: "Vulgariser plus rapidement et produire des restitutions plus courtes.",
     anecdotes: [
       {
@@ -714,7 +714,7 @@ export const projects: Project[] = [
       "curiosity-learning",
       "adaptability-flexibility",
     ],
-    cover: "/project-covers/template-monorepo.svg",
+    cover: "/project-covers/template-monorepo.png",
   },
   {
     id: "angularjs-angular18-migration",
@@ -752,7 +752,7 @@ export const projects: Project[] = [
       "adaptability-flexibility",
       "communication-listening",
     ],
-    cover: "/project-covers/angularjs-angular18-migration.svg",
+    cover: "/project-covers/angularjs-angular18-migration.png",
   },
   {
     id: "admin-analysis-page",
@@ -866,7 +866,7 @@ export const projects: Project[] = [
       "adaptability-flexibility",
       "communication-listening",
     ],
-    cover: "/project-covers/self-hosted-deployment-platform.svg",
+    cover: "/project-covers/self-hosted-deployment-platform.png",
   },
 ];
 
@@ -1048,11 +1048,11 @@ export const experiences: Experience[] = [
     endYear: 2023,
     diploma: "Licence Informatique — option Web",
     level: "Bac+3",
-    school: "Lycée Saint Vincent — Senlis",
+    school: "Lycée Saint-Vincent — Senlis",
     schoolUrl: "https://www.lycee-stvincent.fr/",
     schoolLogo: "/logos/lycee-saint-vincent.png",
     schoolPresentation:
-      "Le lycée Saint Vincent — Senlis est un établissement privé qui propose des formations générales, technologiques et supérieures.",
+      "Le lycée Saint-Vincent — Senlis est un établissement privé qui propose des formations générales, technologiques et supérieures.",
     pedagogy:
       "Formation qui m'a permis d'affiner mes bases web et de relier la théorie informatique à des réalisations concrètes.",
   },
@@ -1064,11 +1064,11 @@ export const experiences: Experience[] = [
     endYear: 2022,
     diploma: "BTS SIO",
     level: "Bac+2",
-    school: "Lycée Saint Vincent — Senlis",
+    school: "Lycée Saint-Vincent — Senlis",
     schoolUrl: "https://www.lycee-stvincent.fr/",
     schoolLogo: "/logos/lycee-saint-vincent.png",
     schoolPresentation:
-      "Le lycée Saint Vincent — Senlis est un établissement privé qui propose des formations générales, technologiques et supérieures.",
+      "Le lycée Saint-Vincent — Senlis est un établissement privé qui propose des formations générales, technologiques et supérieures.",
     pedagogy:
       "Base technique solide et premières habitudes de travail en informatique : algorithmique, réseaux, développement et gestion de projet.",
   },

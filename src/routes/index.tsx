@@ -79,7 +79,7 @@ function Home() {
                 className="font-display text-teal-soft tracking-[0.3em] text-[10px] uppercase font-bold reveal"
                 style={{ animationDelay: "0.1s" }}
               >
-                DX • Librairies • SaaS
+                DX • Bibliothèques logicielles • SaaS
               </span>
             </div>
 

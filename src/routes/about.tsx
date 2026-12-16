@@ -50,16 +50,16 @@ function About() {
       <TableOfContents
         items={[
           { id: "valeurs", label: "Mes valeurs" },
-          { id: "projet", label: "Mon projet" },
-          { id: "qualites", label: "Mes qualités" },
-          { id: "interets", label: "Mes centres d'intérêt" },
+          { id: "projet", label: "Mon projet professionnel" },
+          { id: "qualites", label: "Mes principales qualités humaines" },
+          { id: "interets", label: "Mes principaux centres d'intérêt" },
         ]}
       />
 
       <Section id="valeurs" title="Mes valeurs">
         <p>
           Je me reconnais dans le profil d'un{" "}
-          <strong className="text-foreground">Expert en Ingénierie</strong> — humain, conscient et
+          <strong className="text-foreground">Expert en Ingénierie humaine</strong> — conscient et
           responsable — tel que je le construis, dans le cadre de ma formation, au sein de l'atelier
           9-C / 10-C : un professionnel qui ne se contente pas de produire du code, mais qui
           comprend les conséquences de ses choix techniques sur les personnes qui utiliseront,
@@ -90,7 +90,7 @@ function About() {
         </p>
       </Section>
 
-      <Section id="projet" title="Mon projet professionnel et personnel">
+      <Section id="projet" title="Mon projet professionnel">
         <p>
           À court terme, je veux consolider mon expérience de{" "}
           <strong className="text-foreground">développeur full-stack</strong> sur des produits
@@ -136,28 +136,38 @@ function About() {
           utile et peu risquée se présente, je la propose et la teste plutôt que d'attendre qu'elle
           devienne une dette.
         </p>
-        <ul>
-          <li>
-            <strong className="text-foreground">Écoute active</strong> — comprendre avant de
-            proposer.
-          </li>
-          <li>
-            <strong className="text-foreground">Esprit d'analyse</strong> — décomposer en éléments
-            vérifiables.
-          </li>
-          <li>
-            <strong className="text-foreground">Adaptabilité</strong> — changer de contexte sans
-            perdre le fil.
-          </li>
-          <li>
-            <strong className="text-foreground">Initiative</strong> — proposer et tester plutôt
-            qu'attendre.
-          </li>
-          <li>
-            <strong className="text-foreground">Honnêteté technique</strong> — dire ce qui est
-            fragile, incertain ou non testé.
-          </li>
-        </ul>
+        <p>
+          <strong className="text-foreground">Écoute active</strong> — comprendre avant de proposer.
+          Je prends le temps de reformuler la demande, de poser les questions qui manquent et de
+          vérifier ce que l'autre attend vraiment avant d'écrire la première ligne de code. Une
+          demande mal comprise coûte toujours plus cher qu'un échange supplémentaire.
+        </p>
+        <p>
+          <strong className="text-foreground">Esprit d'analyse</strong> — décomposer en éléments
+          vérifiables. Face à un problème, je sépare ce qui est observé de ce qui est supposé, je
+          reproduis le symptôme puis je corrige la cause plutôt que le hasard. Chaque hypothèse doit
+          pouvoir être confirmée ou infirmée par un test, une mesure ou une lecture du code.
+        </p>
+        <p>
+          <strong className="text-foreground">Adaptabilité</strong> — changer de contexte sans
+          perdre le fil. Je passe volontiers d'une couche technique à une autre, d'un échange métier
+          à une revue de code, en gardant une trace écrite des décisions pour ne pas perdre le
+          raisonnement en route. Cette souplesse m'aide à travailler aussi bien sur des migrations
+          progressives que sur des sujets plus exploratoires.
+        </p>
+        <p>
+          <strong className="text-foreground">Initiative</strong> — proposer et tester plutôt
+          qu'attendre. Quand une amélioration utile et peu risquée se présente, je propose une piste
+          concrète, je la teste sur un périmètre limité et je partage le résultat. Je préfère faire
+          avancer un sujet avec transparence plutôt que de laisser une fragilité devenir une dette
+          silencieuse.
+        </p>
+        <p>
+          <strong className="text-foreground">Honnêteté technique</strong> — dire ce qui est
+          fragile, incertain ou non testé. Je signale volontiers les limites d'une solution, les
+          hypothèses qui restent à valider et les pans qui manquent de couverture. Mieux vaut une
+          information claire sur un risque réel qu'une fausse impression de maîtrise.
+        </p>
       </Section>
 
       <Section id="interets" title="Mes principaux centres d'intérêt">
@@ -176,27 +186,37 @@ function About() {
           une école de lecture de code ; les voyages, enfin, m'ont habitué à sortir de mes repères
           et à observer d'autres façons de vivre et de travailler.
         </p>
-        <ul>
-          <li>
-            <strong className="text-foreground">La lecture</strong> — essais sur le logiciel, le
-            produit et le design.
-          </li>
-          <li>
-            <strong className="text-foreground">La randonnée</strong> — silence, temps long et
-            déconnexion réelle.
-          </li>
-          <li>
-            <strong className="text-foreground">L'open-source</strong> — lire, tester, contribuer
-            ponctuellement.
-          </li>
-          <li>
-            <strong className="text-foreground">La photographie argentique</strong> — patience et
-            cadrage avant le déclic.
-          </li>
-          <li>
-            <strong className="text-foreground">Les voyages</strong> — sortir de ses repères.
-          </li>
-        </ul>
+        <p>
+          <strong className="text-foreground">La lecture</strong> — essais sur le logiciel, le
+          produit et le design. Ces lectures m'aident à regarder une interface du point de vue de
+          celui qui la découvre et à relier des choix techniques à des usages concrets.{" "}
+          <em>The Design of Everyday Things</em> reste une référence que je relis volontiers pour
+          interroger la lisibilité et la simplicité d'un produit.
+        </p>
+        <p>
+          <strong className="text-foreground">La randonnée</strong> — silence, temps long et
+          déconnexion réelle. Marcher m'offre le recul et la lenteur qui manquent à une journée
+          d'écran : c'est souvent en chemin que les problèmes techniques se simplifient et que les
+          priorités se clarifient.
+        </p>
+        <p>
+          <strong className="text-foreground">L'open-source</strong> — lire, tester, contribuer
+          ponctuellement. Consulter des projets libres, les essayer et proposer parfois une
+          contribution est une école de lecture de code : on y apprend à comprendre une convention,
+          à reproduire un problème et à respecter le travail des mainteneurs.
+        </p>
+        <p>
+          <strong className="text-foreground">La photographie argentique</strong> — patience et
+          cadrage avant le déclic. Le film impose de ralentir : observer la lumière, choisir le
+          cadre, attendre le bon instant. Cette patience et cette attention au cadrage nourrissent
+          directement ma manière de concevoir une interface ou de structurer un raisonnement.
+        </p>
+        <p>
+          <strong className="text-foreground">Les voyages</strong> — sortir de ses repères.
+          Découvrir d'autres façons de vivre et de travailler m'habitue à observer sans préjugés et
+          à relativiser mes habitudes, ce qui m'aide à rester curieux face aux contextes et aux
+          contraintes que je ne connais pas.
+        </p>
       </Section>
 
       <BackToTop />
@@ -216,9 +236,7 @@ function Section({
   return (
     <section id={id} className="mt-14 scroll-mt-24">
       <h2 className="font-display text-2xl md:text-3xl font-semibold mb-5">{title}</h2>
-      <div className="max-w-none text-muted-foreground leading-relaxed [&>p]:mt-4 [&>ul]:mt-4 [&>ul]:space-y-2 [&>ul]:list-disc [&>ul]:pl-6">
-        {children}
-      </div>
+      <div className="max-w-none text-muted-foreground leading-relaxed [&>p]:mt-4">{children}</div>
     </section>
   );
 }

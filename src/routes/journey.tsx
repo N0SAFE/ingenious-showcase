@@ -2,16 +2,24 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Briefcase, GraduationCap, Award, ArrowRight } from "lucide-react";
 import { experiences, projects, skills, type Experience } from "@/data/portfolio";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/journey")({
   head: () => ({
     meta: [
-      { title: "Parcours — Mathis Sebille" },
+      { title: "Mon parcours — Mathis Sebille" },
       {
         name: "description",
         content: "Mon parcours professionnel et académique, présenté de manière antéchronologique.",
       },
-      { property: "og:title", content: "Parcours — Mathis Sebille" },
+      { property: "og:title", content: "Mon parcours — Mathis Sebille" },
       { property: "og:description", content: "Expériences et formations." },
     ],
   }),
@@ -36,15 +44,18 @@ type JourneyExperience = Experience & {
 
 function JourneyPage() {
   const sorted = [...(experiences as JourneyExperience[])].sort(
-    (a, b) => (b.endYear ?? b.startYear) - (a.endYear ?? a.startYear),
+    (a, b) => b.startYear - a.startYear || (b.endYear ?? b.startYear) - (a.endYear ?? a.startYear),
   );
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-20 overflow-x-hidden">
       <p className="text-xs uppercase tracking-[0.2em] text-teal-soft mb-4">Parcours</p>
       <h1 className="font-display text-4xl md:text-5xl font-semibold leading-tight max-w-3xl">
-        Une frise antéchronologique — du présent vers les fondations.
+        Mon parcours
       </h1>
+      <p className="mt-4 max-w-2xl text-muted-foreground">
+        Une frise antéchronologique — du présent vers les fondations.
+      </p>
 
       <div className="mt-16 relative">
         <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-border/60" aria-hidden />
@@ -103,96 +114,129 @@ function ExperienceDetail({ experience: e }: { experience: JourneyExperience }) 
   const linkedProjects = projects.filter((p) => e.relatedProjectIds?.includes(p.id));
   const siteUrl = e.schoolUrl ?? e.companyUrl;
   const siteLabel = e.schoolUrl ? "Site de l'établissement" : "Site de l'entreprise";
+  const role = e.position ?? e.diploma ?? e.title ?? "Expérience";
+  const organization = e.company ?? e.school;
+  const heading = organization ? `${role} — ${organization}` : role;
+  const description = [e.period, e.location, e.level].filter(Boolean).join(" · ");
 
   return (
-    <details className="group/details mt-3 text-left">
-      <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded text-xs font-display font-semibold uppercase tracking-widest text-teal-soft hover:text-teal transition focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-        Voir le détail
-        <ArrowRight
-          aria-hidden
-          className="h-3.5 w-3.5 transition-transform group-open/details:rotate-90"
-        />
-      </summary>
-
-      <div className="mt-4 space-y-3 text-sm">
-        {e.responsibility && <DetailBlock label="Responsabilité">{e.responsibility}</DetailBlock>}
-        {e.status && <DetailBlock label="Statut">{e.status}</DetailBlock>}
-        {e.missions && <DetailBlock label="Missions">{e.missions}</DetailBlock>}
-        {e.missionPoints && e.missionPoints.length > 0 && (
-          <ul className="list-disc pl-5 space-y-1 text-muted-foreground">
-            {e.missionPoints.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
-        )}
-        {e.schoolPresentation && (
-          <DetailBlock label="Présentation de l'établissement">{e.schoolPresentation}</DetailBlock>
-        )}
-        {e.pedagogy && <DetailBlock label="Pédagogie">{e.pedagogy}</DetailBlock>}
-        {e.vision && <DetailBlock label="Ma vision">{e.vision}</DetailBlock>}
-        {e.difficulties && (
-          <DetailBlock label="Difficultés rencontrées">{e.difficulties}</DetailBlock>
-        )}
-        {e.learnings && <DetailBlock label="Ce que j'ai appris">{e.learnings}</DetailBlock>}
-        {e.wouldDoDifferently && (
-          <DetailBlock label="Ce que je ferais différemment">{e.wouldDoDifferently}</DetailBlock>
-        )}
-        {e.kind === "certification" && e.date && (
-          <p className="text-muted-foreground">Obtenue en {e.date}.</p>
-        )}
-
-        {siteUrl && (
-          <a
-            href={siteUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 text-teal-soft hover:underline rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+    <div className="mt-3 text-left">
+      <Dialog>
+        <DialogTrigger asChild>
+          <button
+            type="button"
+            aria-label={`Voir le détail — ${heading}`}
+            className="group/detail inline-flex cursor-pointer items-center gap-1 rounded text-xs font-display font-semibold uppercase tracking-widest text-teal-soft hover:text-teal transition focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            {siteLabel} <ArrowRight aria-hidden className="h-3.5 w-3.5" />
-          </a>
-        )}
+            Voir le détail
+            <ArrowRight
+              aria-hidden
+              className="h-3.5 w-3.5 transition-transform group-data-[state=open]/detail:rotate-90"
+            />
+          </button>
+        </DialogTrigger>
 
-        {linkedSkills.length > 0 && (
-          <div>
-            <h3 className="text-xs font-display font-semibold uppercase tracking-widest text-muted-foreground mb-2">
-              Compétences associées
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {linkedSkills.map((s) => (
-                <Link
-                  key={s.id}
-                  to="/skills/$skillId"
-                  params={{ skillId: s.id }}
-                  className="text-xs rounded-full border border-border/50 bg-secondary/40 px-3 py-1.5 hover:bg-secondary/70 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-teal"
-                >
-                  {s.name}
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
+        <DialogContent className="max-h-[85vh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto border-border/50 bg-card p-6 text-left">
+          <DialogHeader className="pr-10 text-left">
+            <DialogTitle className="font-display text-lg font-semibold leading-snug break-words">
+              {heading}
+            </DialogTitle>
+            <DialogDescription>{description}</DialogDescription>
+          </DialogHeader>
 
-        {linkedProjects.length > 0 && (
-          <div>
-            <h3 className="text-xs font-display font-semibold uppercase tracking-widest text-muted-foreground mb-2">
-              Réalisations associées
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {linkedProjects.map((p) => (
-                <Link
-                  key={p.id}
-                  to="/projects/$projectId"
-                  params={{ projectId: p.id }}
-                  className="text-xs rounded-full border border-border/50 bg-secondary/40 px-3 py-1.5 hover:bg-secondary/70 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-teal"
-                >
-                  {p.name}
-                </Link>
-              ))}
-            </div>
+          <div className="space-y-3 text-sm">
+            {e.responsibility && (
+              <DetailBlock label="Responsabilité">{e.responsibility}</DetailBlock>
+            )}
+            {e.status && <DetailBlock label="Statut">{e.status}</DetailBlock>}
+            {e.missions && <DetailBlock label="Missions">{e.missions}</DetailBlock>}
+            {e.missionPoints && e.missionPoints.length > 0 && (
+              <div className="space-y-2 text-muted-foreground">
+                {e.missionPoints.map((point) => (
+                  <p key={point}>{point}</p>
+                ))}
+              </div>
+            )}
+            {e.schoolPresentation && (
+              <DetailBlock label="Présentation de l'établissement">
+                {e.schoolPresentation}
+              </DetailBlock>
+            )}
+            {e.pedagogy && <DetailBlock label="Pédagogie">{e.pedagogy}</DetailBlock>}
+            {e.vision && <DetailBlock label="Ma vision">{e.vision}</DetailBlock>}
+            {e.difficulties && (
+              <DetailBlock label="Difficultés rencontrées">{e.difficulties}</DetailBlock>
+            )}
+            {e.learnings && <DetailBlock label="Ce que j'ai appris">{e.learnings}</DetailBlock>}
+            {e.wouldDoDifferently && (
+              <DetailBlock label="Ce que je ferais différemment">
+                {e.wouldDoDifferently}
+              </DetailBlock>
+            )}
+            {e.kind === "certification" && e.date && (
+              <p className="text-muted-foreground">Obtenue en {e.date}.</p>
+            )}
+
+            {siteUrl && (
+              <a
+                href={siteUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-teal-soft hover:underline rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                {siteLabel} <ArrowRight aria-hidden className="h-3.5 w-3.5" />
+              </a>
+            )}
+
+            {linkedSkills.length > 0 && (
+              <div>
+                <h3 className="text-xs font-display font-semibold uppercase tracking-widest text-muted-foreground mb-2">
+                  Compétences associées
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {linkedSkills.map((s) => (
+                    <Link
+                      key={s.id}
+                      to="/skills/$skillId"
+                      params={{ skillId: s.id }}
+                      className="text-xs rounded-full border border-border/50 bg-secondary/40 px-3 py-1.5 hover:bg-secondary/70 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                    >
+                      {s.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {linkedProjects.length > 0 && (
+              <div>
+                <h3 className="text-xs font-display font-semibold uppercase tracking-widest text-muted-foreground mb-2">
+                  Réalisations associées
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {linkedProjects.map((p) => (
+                    <Link
+                      key={p.id}
+                      to="/projects/$projectId"
+                      params={{ projectId: p.id }}
+                      className="text-xs rounded-full border border-border/50 bg-secondary/40 px-3 py-1.5 hover:bg-secondary/70 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                    >
+                      {p.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {e.kind === "entreprise" && linkedProjects.length === 0 && (
+              <p className="rounded-md border border-border/50 bg-secondary/30 px-3 py-2 text-xs text-muted-foreground">
+                {"Aucune réalisation détaillée de ce portfolio n'est rattachée à cette expérience."}
+              </p>
+            )}
           </div>
-        )}
-      </div>
-    </details>
+        </DialogContent>
+      </Dialog>
+    </div>
   );
 }
 

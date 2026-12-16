@@ -14,7 +14,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { profile, skills } from "@/data/portfolio";
 
 const SITE_URL = "https://portfolio.sebille.net";
-const OG_IMAGE = `${SITE_URL}/portrait-mathis.svg`;
+const OG_IMAGE = `${SITE_URL}/portrait-mathis.jpg`;
 
 function NotFoundComponent() {
   return (

@@ -173,11 +173,9 @@ function ProjectDetail() {
 
       {project.steps.length > 0 && (
         <Section id="etapes" title="Étapes clés — ce que j'ai fait">
-          <ul className="space-y-2 list-disc pl-6">
-            {project.steps.map((s, i) => (
-              <li key={i}>{renderBold(s)}</li>
-            ))}
-          </ul>
+          {project.steps.map((s, i) => (
+            <p key={i}>{renderBold(s)}</p>
+          ))}
         </Section>
       )}
 
