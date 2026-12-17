@@ -7,15 +7,15 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 export default defineConfig({
   plugins: [tsConfigPaths(), tailwindcss(), tanstackStart(), react()],
   server: {
-    port: 80,
-    host: true,
+    port: 4173,
+    host: "127.0.0.1",
     strictPort: true,
     allowedHosts: ["portfolio.sebille.net", "localhost", "127.0.0.1"],
     middlewareMode: false,
   },
   preview: {
-    port: 80,
-    host: true,
+    port: 4173,
+    host: "127.0.0.1",
     strictPort: true,
     allowedHosts: ["portfolio.sebille.net", "localhost", "127.0.0.1"],
   },
